@@ -7,50 +7,45 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--felt:#fbfcf7;--ink:#14343b;--soft:#55717a;--line:#d3dedb;--red:#cf3b2a;--sea:#1b5a78;--pick:#dcefe9}
+:root{color-scheme:light;--felt:#fffaf0;--ink:#43291c;--soft:#7b6250;--line:#e6d6bb;--red:#c8402a;--sea:#2c6c84;--pick:#f8e6bd}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--sea);color:var(--ink);font:15px/1.4 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;border-radius:10px;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--red);outline-offset:1px}
 [hidden]{display:none!important}
 #map{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
-.panel{background:var(--felt);border-radius:16px;box-shadow:0 2px 0 #0d3a4d,0 6px 20px #06283955}
+.panel{background:var(--felt);border-radius:16px;box-shadow:0 2px 0 #43291c,0 5px 16px #2b180f4d}
 
-/* Дээд самбар */
-#top{position:fixed;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+/* Дээд самбар: мэдээлэл, үйл явдлын мөр, удирдлага */
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;display:block}svg .f{fill:currentColor;stroke:none}
+#top{position:fixed;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));padding:6px 8px 6px 14px;display:flex;gap:16px;align-items:center}
 #stats{display:flex;gap:14px;align-items:baseline;font-size:14px;color:var(--soft);white-space:nowrap}
-#stats b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
-#stats #date{font-size:16px}
-#ctl{display:flex;gap:6px;align-items:center}
-#ctl button{height:44px;padding:0 12px;font-weight:500;font-size:14px;border:1.5px solid var(--line);white-space:nowrap}
-#pause{min-width:122px;background:var(--ink);color:#fff;border-color:var(--ink)!important}
-#pause.on{background:var(--red);border-color:var(--red)!important}
-#speed{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
-#speed button{border:0;border-radius:0;height:41px;width:40px;padding:0}
-#speed button[aria-pressed=true]{background:var(--pick);font-weight:700;box-shadow:inset 0 -3px var(--red)}
+#stats b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}#stats #date{font-size:16px}
+#feed{flex:1;max-width:520px;margin:0 auto;display:flex;background:var(--pick);border-radius:10px;height:42px}
+#feedT{flex:1;text-align:left;padding:0 4px 0 12px;font-size:14px;line-height:1.2;font-weight:500;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-height:34px;margin:auto 0}
+#feedB{width:40px;display:grid;place-items:center;flex:none}#feedB[aria-expanded=true] svg{transform:rotate(180deg)}#feed.sys{background:var(--ink);color:#fff}
+#feedL{position:fixed;z-index:3;left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 16px));max-height:46vh;overflow-y:auto;padding:6px 12px 12px;overscroll-behavior:contain;touch-action:pan-y}
+.ev{display:block;width:100%;text-align:left;padding:7px 6px;font-size:14px;line-height:1.3}.ev.imp{font-weight:500}.ev.imp::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px}.ev:hover{background:var(--pick)}
+#ctl{display:flex;gap:6px;align-items:center;flex:none}
+#ctl>button{height:42px;padding:0 12px;font-weight:500;font-size:14px;border:1.5px solid var(--line);white-space:nowrap;display:flex;gap:7px;align-items:center;justify-content:center}
+#ctl #pause{background:var(--ink);color:#fff;border-color:var(--ink)}#ctl #pause.on{background:var(--red);border-color:var(--red)}
+#speed{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}#speed button{border-radius:0;height:39px;width:40px}
+#speed button[aria-pressed=true]{background:var(--pick);font-weight:700}
 
-/* Доод хэрэгслийн самбар */
-#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));width:min(1120px,calc(100% - 16px));padding:8px}
-#hint{font-size:13.5px;color:var(--soft);padding:2px 6px 6px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:38px}
-#brush{display:flex;gap:2px;flex:none}
-#brush button{width:40px;height:36px;display:grid;place-items:center}
-#brush i{display:block;border-radius:50%;background:var(--soft)}
+/* Доод мөр: 4 товч, хэрэгслүүд нь дарахад л нээгдэнэ */
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));width:min(500px,calc(100% - 16px));padding:5px}
+#tabs{display:flex;gap:4px}#tabs button{flex:1;height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:500;border:2px solid transparent;white-space:nowrap;line-height:1.05}
+#tabs canvas{width:28px;height:28px;border-radius:7px;flex:none}#tabs button[aria-pressed=true]{background:var(--pick);border-color:var(--red)}#tabs button[aria-expanded=true]{background:var(--ink);color:#fff}
+#hint{font-size:13.5px;line-height:1.3;color:var(--soft);padding:3px 8px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#brush{display:flex;gap:2px;flex:none}#brush button{width:42px;height:42px;display:grid;place-items:center}#brush i{display:block;border-radius:50%;background:var(--soft)}
 #brush button[aria-pressed=true]{background:var(--pick)}#brush button[aria-pressed=true] i{background:var(--red)}
-#tabs{display:flex;gap:4px;margin-bottom:6px}
-#tabs button{flex:1;height:40px;font-weight:500;font-size:14px;color:var(--soft)}
-#tabs button[aria-selected=true]{background:var(--ink);color:#fff}
-#tools{display:flex;gap:4px}
-.grp{display:flex;gap:4px;flex:1}
-.tool{flex:1;min-height:66px;padding:5px 1px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:13px;font-weight:500;line-height:1.1;border:2px solid transparent}
-.tool canvas{width:40px;height:40px;image-rendering:pixelated;border-radius:8px}
-.tool[aria-pressed=true]{background:var(--pick);border-color:var(--red)}
-#hand{flex:0 0 56px}
-@media(min-width:900px){#tabs{display:none}.grp{display:flex!important}.grp+.grp{border-left:1.5px solid var(--line);padding-left:6px;margin-left:2px}#g0{flex:5}#g1{flex:6}#g2{flex:5}}
-@media(max-width:899px){.grp:not(.show){display:none}#dock{max-width:560px}}
+#tools{padding-bottom:5px}.grp{display:none;gap:3px}.grp.show{display:flex}
+.tool{flex:1;min-height:68px;padding:5px 1px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:13px;font-weight:500;line-height:1.05;border:2px solid transparent}
+.tool canvas{width:42px;height:42px;border-radius:9px}.tool[aria-pressed=true]{background:var(--pick);border-color:var(--red)}
 
 /* Томруулах товч, мэдээллийн карт, мэдэгдэл */
 #zoom{position:fixed;right:max(8px,env(safe-area-inset-right));display:grid;overflow:hidden}
-#zoom button{width:52px;height:44px;font-size:22px;font-weight:500;border-radius:0}#zoom #book{font-size:14px}
+#zoom button{width:44px;height:44px;font-size:22px;font-weight:500;border-radius:0}
 #zoom button+button{border-top:1.5px solid var(--line)}
 #card{position:fixed;left:max(8px,env(safe-area-inset-left));width:min(290px,calc(100% - 76px));padding:12px 14px}
 #card h2{margin:0 34px 2px 0;font-size:19px;line-height:1.15}
@@ -61,22 +56,19 @@ dl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px;margin:8px 0}dt{
 h3{font-size:15px;margin:12px 0 3px}ol{list-style:none;margin:0;padding:0;font-size:14px}ol li{padding:4px 0;border-top:1px solid var(--line)}ol b{font-weight:500;color:var(--soft);margin-right:4px}
 .bar{display:grid;grid-template-columns:84px 1fr 28px;gap:8px;align-items:center;font-size:14px;margin-top:5px}.bar i{height:9px;border-radius:5px;background:var(--line);overflow:hidden}.bar u{display:block;height:100%}.bar b{text-align:right;font-variant-numeric:tabular-nums}
 .fam{display:grid;grid-template-columns:84px 1fr;gap:8px;align-items:start;font-size:14px;margin-top:6px}.fam>span{padding-top:6px}.links{display:flex;flex-wrap:wrap;gap:5px}.links button{min-height:34px;padding:3px 10px;background:var(--pick);color:var(--ink);font-weight:500;font-size:14px}.links em{font-style:normal;padding-top:6px}
-.links em b{font-weight:700}ol s{text-decoration:none;font-size:13px;padding:1px 6px;border-radius:6px;margin-right:2px;background:#e6ebe9}ol .kt{background:#fbe3a4}ol .km{background:#cfe4f2}ol .kw{background:#dcefc9}ol .kf{background:#f8d6cf}
+.links em b{font-weight:700}ol s{text-decoration:none;font-size:13px;padding:1px 6px;border-radius:6px;margin-right:2px;background:#efe5d3}ol .kt{background:#fbe3a4}ol .km{background:#cfe4f2}ol .kw{background:#dcefc9}ol .kf{background:#f8d6cf}
 .tabs{margin:4px 0 8px!important}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}.fam.town{grid-template-columns:auto 1fr;align-items:center}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th{font-weight:400;font-size:13px;color:var(--soft);text-align:right;padding:2px 0 2px 5px}td{padding:3px 0;border-top:1px solid var(--line);text-align:right}td:first-child{text-align:left}
 #sheet ul{margin:4px 0;padding-left:20px;font-size:15px}#sheet li{margin:5px 0}#sheet ol li{margin:0}#sheet .act{background:var(--ink);color:#fff}
 .act{width:100%;min-height:42px;margin-top:10px;border:1.5px solid var(--line);font-weight:500}
 #card svg{width:100%;height:44px;display:block;margin-top:8px}#card polyline{fill:none;stroke:var(--red);stroke-width:2;vector-effect:non-scaling-stroke}
-#sheet{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#0b303f73}#sheet .panel{position:relative;width:min(460px,100%);max-height:calc(100dvh - 48px);padding:18px 20px}#sheet h2{margin:0 40px 6px 0;font-size:22px}
+#sheet{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#2b180f80}#sheet .panel{position:relative;width:min(460px,100%);max-height:calc(100dvh - 48px);padding:18px 20px}#sheet h2{margin:0 40px 6px 0;font-size:22px}
 .seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px}.seg button{flex:1;min-height:44px;border-radius:0;font-weight:500}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-#log{position:fixed;left:50%;transform:translateX(-50%);display:grid;gap:5px;justify-items:center;pointer-events:none;width:min(92%,460px)}
-#log div{background:#0f2f38ee;color:#fff;border-radius:10px;padding:6px 12px;font-size:14px;text-align:center;animation:pop .25s}
-@keyframes pop{from{opacity:0;transform:translateY(-8px)}}
-#warp{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;background:#14343b40}
+#warp{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;background:#43291c40}
 #warp div{background:var(--red);color:#fff;font-weight:900;font-size:30px;border-radius:16px;padding:12px 26px;font-variant-numeric:tabular-nums}
 
 /* Эхлэх цэс */
-#menu{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#0b303f73;overflow:auto}
+#menu{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#2b180f80;overflow:auto}
 #menu .box{width:min(430px,100%);padding:24px 22px;background:var(--felt)}
 #menu h1{margin:0 0 6px;font-weight:900;font-size:clamp(34px,10vw,46px);line-height:1;letter-spacing:-.02em}
 #menu p{margin:0 0 16px;color:var(--soft);font-size:16px}
@@ -84,11 +76,13 @@ table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:ta
 #menu button.main{background:var(--red);border-color:var(--red);color:#fff}
 #menu summary{cursor:pointer;padding:12px 4px 4px;font-weight:500}#menu details button{min-height:46px;margin-top:6px;font-weight:500}
 #menu small{display:block;font-weight:400;font-size:14px;opacity:.88}
-@media(max-width:700px){body:has(#card:not([hidden])) #log{display:none}}
-@media(max-width:560px){
- #top{padding:7px 8px;gap:6px}#stats{width:100%;justify-content:space-between;gap:6px;font-size:13px}#stats #date{font-size:14px}
- #ctl{width:100%;gap:5px}#ctl button{padding:0 8px;font-size:13px}#ctl #pause{flex:1;min-width:98px;padding:0 3px;font-size:12.5px}#speed button{width:34px;padding:0!important}}
-@media(max-height:480px){#hint{display:none}.tool{min-height:52px}.tool canvas{width:28px;height:28px}#tabs button{height:32px}#tabs{margin-bottom:3px}}
+@media(max-width:1099px){#ctl span{display:none}#ctl>button{width:42px;padding:0}}
+@media(max-width:700px){
+ #top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 6px;padding:6px 7px}#stats{grid-column:1/-1;justify-content:space-between;gap:6px;font-size:13px;padding:0 3px}#stats #date{font-size:14px}
+ #feed{margin:0;width:100%}#feedT{font-size:13px;padding-left:9px}#feedB{width:32px}#ctl{gap:4px}#ctl>button{width:40px}
+ #speed button[aria-pressed=false]{display:none}#tabs button{font-size:13px;gap:3px;padding:0 2px}#tabs canvas{width:22px;height:22px}}
+@media(max-width:380px){#tabs button{font-size:12.5px}#tabs{gap:2px}}
+@media(max-height:480px){.tool{min-height:54px}.tool canvas{width:30px;height:30px}#hintT{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -97,22 +91,23 @@ table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:ta
 
 <div id="top" class="panel">
   <div id="stats"><b id="date"></b><span>Хүн <b id="sH">0</b></span><span>Суурин <b id="sS">0</b></span><span>Амьтан <b id="sA">0</b></span></div>
+  <div id="feed"><button id="feedT" aria-live="polite"></button><button id="feedB" aria-label="Үйл явдлын жагсаалт"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
   <div id="ctl">
-    <button id="pause">Түр зогсоох</button>
+    <button id="pause"><svg viewBox="0 0 24 24"><path id="pauseI" class="f"/></svg><span></span></button>
     <div id="speed" role="group" aria-label="Хурд"><button data-v="1">1×</button><button data-v="2">2×</button><button data-v="4">4×</button></div>
-    <button id="save">Хадгалах</button>
-    <button id="open">Цэс</button>
+    <button id="save" aria-label="Хадгалах"><svg viewBox="0 0 24 24"><path d="M5 4h11l4 4v12H5zM8 4v5h7V4M8 20v-6h8v6"/></svg><span>Хадгалах</span></button>
+    <button id="open" aria-label="Цэс"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Цэс</span></button>
   </div>
 </div>
 
-<div id="log" role="status"></div>
-<div id="zoom" class="panel"><button id="book">Түүх</button><button id="zin" aria-label="Томруулах">+</button><button id="zout" aria-label="Жижигрүүлэх">−</button></div>
+<div id="feedL" class="panel" hidden></div>
+<div id="zoom" class="panel"><button id="zin" aria-label="Томруулах">+</button><button id="zout" aria-label="Жижигрүүлэх">−</button></div>
 <div id="card" class="panel" hidden></div>
 
 <div id="dock" class="panel">
-  <div id="hint"><span id="hintT"></span><div id="brush" role="group" aria-label="Бийрийн хэмжээ"></div></div>
-  <div id="tabs" role="tablist"><button data-g="0">Газар</button><button data-g="1">Амьд</button><button data-g="2">Тэнгэр</button></div>
-  <div id="tools"></div>
+  <div id="tools" hidden></div>
+  <div id="hint" hidden><span id="hintT"></span><div id="brush" role="group" aria-label="Бийрийн хэмжээ"></div></div>
+  <div id="tabs"><button data-g="0"></button><button data-g="1"></button><button data-g="2"></button></div>
 </div>
 
 <div id="sheet" hidden><div class="panel"></div></div>
@@ -168,6 +163,7 @@ let tally = newTally(), rules = { fert: 1, heat: 1, winter: 1 };
 let terrainVer = 0;                                 // газар өөрчлөгдөх бүрд нэмэгдэнэ: замыг дахин тооцно
 let paused = true, speed = 1, warp = 0, terrainChanged = true, started = false;
 
+let feedNew = true; const r2 = v => Math.round(v * 100) / 100;
 const rnd = Math.random, ri = n => rnd() * n | 0, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const at = (x, y) => (y | 0) * W + (x | 0), inside = (x, y) => x >= 0 && y >= 0 && x < W && y < H;
 const hash = i => { let h = Math.imul(i ^ 0x9e3779b9, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
@@ -197,7 +193,7 @@ function reset(blank) {
 }
 /* Анхны овог: хоорондоо төрөл биш 12 хүн, ус бэлчээр рүү алхаж хүрэх зайнд */
 function tribe() {
-  let b = -1, s = -99; for (let n = 0; n < 900; n++) { const i = ri(N), x = i % W, y = i / W | 0; if (type[i] !== STEPPE || x < 16 || y < 14 || x > W - 17 || y > H - 15 || wdist[i] < 4 || wdist[i] > 8) continue; const v = siteScore(i) + rnd(); if (v > s) { s = v; b = i; } }
+  let b = -1, s = -99; for (let n = 0; n < 900; n++) { const i = ri(N), x = i % W, y = i / W | 0; if (type[i] !== STEPPE || x < 16 || y < 14 || x > W - 17 || y > H - 15 || wdist[i] < 4 || wdist[i] > 8) continue; let sea = 0; for (let k = 0; k < 60; k++) { const X = x - 9 + ri(19), Y = y - 9 + ri(19); if (inside(X, Y) && type[Y * W + X] === WATER) sea++; } const v = siteScore(i) + rnd() - Math.max(0, sea / 60 - .14) * 22; if (v > s) { s = v; b = i; } }
   if (b < 0) b = [...type.keys()].find(i => type[i] === STEPPE); const c = []; flood(b, 3, i => { c.push(i); return false; });
   for (let n = 0; n < 12; n++) { const i = c[ri(c.length)], p = addPerson(i % W + .2 + rnd() * .6, (i / W | 0) + .2 + rnd() * .6, { sex: n % 2 ? 'f' : 'm' }); if (p) note(p, 'Тэнгэрийн бүтээсэн анхны хүмүүсийн нэг'); }
 }
@@ -237,7 +233,8 @@ function setTile(i, t) {
   type[i] = t; wood[i] = t === FOREST ? 1 : 0; worn[i] = 0; plow[i] = 0;
   grass[i] = t === STEPPE ? .6 : t === FOREST ? .5 : t === WATER ? .7 : 0; moist[i] = 0; terrainChanged = true;
   if (t === WATER || t === MOUNT) for (const s of towns) s.houses = s.houses.filter(h => h !== i);
-  for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) { const x = i % W + dx, y = (i / W | 0) + dy; if (inside(x, y)) mark(y * W + x); }
+  for (let dy = -3; dy < 4; dy++) for (let dx = -3; dx < 4; dx++) { const x = i % W + dx, y = (i / W | 0) + dy; if (inside(x, y)) { decor[y * W + x] = null; mark(y * W + x); } }
+  for (const s of towns) s.extra = s.extra.filter(e => e.i !== i || t !== WATER && t !== MOUNT);
 }
 
 /* ============================================================
@@ -276,7 +273,7 @@ function stepAnimal(a) {
     a.wait = 15 + ri(50); let best = -9;
     if (a.own && !townById(a.own)) a.own = 0; const home = a.own && rnd() < .8 && townById(a.own); // гаршуулсан мал эзнийхээ ойролцоо бэлчинэ
     for (let n = 0; n < 6; n++) { const x = clamp(a.x + rnd() * 9 - 4.5, .5, W - .5), y = clamp(a.y + rnd() * 9 - 4.5, .5, H - .5), j = at(x, y); if (type[j] === WATER) continue;
-      let s = grass[j] + rnd() * .4 - (type[j] === MOUNT ? .6 : 0) + (a.k === 'd' && type[j] === FOREST ? .4 : 0); if (home) s -= Math.abs(Math.hypot(home.x - x, home.y - y) - 4) * .15;
+      let s = grass[j] + rnd() * .4 - (type[j] === MOUNT ? .6 : 0) + (a.k === 'd' && type[j] === FOREST ? .4 : 0); if (home) s -= Math.abs(Math.hypot(home.x - x, home.y - y) - 4) * .15; if (home && a.age > 2) { const e = home.extra.find(e => e.k === 'pen'); if (e) s -= Math.hypot(e.i % W + .5 - x, (e.i / W | 0) + .5 - y) * .12; }
       if (s > best) { best = s; a.tx = x; a.ty = y; } }
   }
   return true;
@@ -309,7 +306,8 @@ const skyAt = (k, x, y, more = 0) => sky.find(s => s.k === k && Math.hypot(s.x -
 const who = id => living.get(id) || graves.get(id);
 const yearOf = t => (t / YEAR | 0) + 1, grown = p => p.age >= 16;
 const note = (p, s, k) => { p.log.push(k ? [tick, s, k] : [tick, s]); if (p.log.length > 44) p.log.splice(4, 1); };
-function news(s, loud) { chron.push([tick, s]); if (chron.length > 120) chron.shift(); if (loud) say(s); }
+/* Үйл явдал: [алхам, бичвэр, төрөл, x, y, чухал эсэх]. Байрлал нь камер очиход хэрэглэгдэнэ */
+function news(s, loud, o) { chron.push([tick, s, '', o ? r2(o.x) : null, o ? r2(o.y) : null, loud ? 1 : 0]); if (chron.length > 120) chron.shift(); feedNew = true; }
 
 function addPerson(x, y, o = {}) {
   if (!inside(x, y) || type[at(x, y)] === WATER) return null;
@@ -331,7 +329,7 @@ function die(p, cause) {
   for (const k of p.kids) { const c = living.get(k); if (c) note(c, `${p.sex === 'm' ? 'Аав' : 'Ээж'} ${p.n} нас барав`); }
   for (const k of [p.mom, p.dad]) { const c = living.get(k); if (c) note(c, `Хүүхдээ алдав: ${p.n}`); }
   const t = p.t && townById(p.t); if (t) { t.lost++; if (p.mis) tlog(t, `${p.n} аян замд нас барж, ${p.mis.n ? `${GOODS[p.mis.good]} ${r1(p.mis.n)} алдагдав` : 'буцаж ирсэнгүй'}`, 't'); } p.mis = null;
-  news(`${p.n} (${p.age | 0}) нас барав: ${cause}`, people.length < 40 && !warp);
+  news(`${p.n} (${p.age | 0}) нас барав: ${cause}`, people.length < 40 && !warp, p);
   if (sel && sel.o === p) select({ k: 'g', o: r });
 }
 /* Хүүхдийг харж буй хүн: ээж, аав, эсвэл үрчилж авсан хүн */
@@ -348,14 +346,14 @@ const canWed = (a, b) => a.sex !== b.sex && !a.sp && !b.sp && a.age >= 18 && b.a
 function wed(a, b) {
   a.sp = b.id; b.sp = a.id; a.sps.push(b.id); b.sps.push(a.id); a.joy = b.joy = tick + 70; note(a, `Гэрлэв: ${b.n}`); note(b, `Гэрлэв: ${a.n}`); tally.wed++;
   if (a.t !== b.t) { const ta = townById(a.t), tb = townById(b.t), to = !ta ? tb : !tb ? ta : ta.pop >= tb.pop ? ta : tb, mv = a.t === to.id ? b : a; for (const q of family(mv)) if (q !== a && q !== b || q === mv) joinTown(q, to, 'гэрлэж'); }
-  a.home = b.home = -1; news(`Гэр бүл болов: ${a.n}, ${b.n}`, people.length < 60 && !warp);
+  a.home = b.home = -1; news(`Гэр бүл болов: ${a.n}, ${b.n}`, people.length < 60 && !warp, a);
 }
 function birth(m) {
   const d = who(m.preg2), f = d && !d.grave ? d : null; m.preg = 0; m.lastB = tick;
   const bt = townById(m.t), b = addPerson(m.x, m.y, { sk: newSkills(m, d), bt: m.t, bn: bt ? bt.name : '', age: 0, mom: m.id, dad: m.preg2, t: m.t, home: m.home, thirst: 10, hunger: 10, soc: 0, c: ri(8) }); if (!b) return;
   m.kids.push(b.id); if (d) d.kids.push(b.id); const s = b.sex === 'm' ? 'Хүү' : 'Охин'; note(m, `${s} төрүүлэв: ${b.n}`); if (f) { note(f, `${s} төрөв: ${b.n}`); f.joy = tick + 70; } m.joy = tick + 70;
   const t = townById(m.t); note(b, `Төрсөн. ${t ? t.name : 'Нүүдлийн замд'}`); if (t) t.born2++; tally.born++;
-  news(`${s} төрөв: ${b.n}. Ээж ${m.n}${d ? `, аав ${d.n}` : ''}`, people.length < 60 && !warp);
+  news(`${s} төрөв: ${b.n}. Ээж ${m.n}${d ? `, аав ${d.n}` : ''}`, people.length < 60 && !warp, m);
 }
 
 /* ============================================================
@@ -365,20 +363,20 @@ const tlog = (t, s, k) => { t.log.push(k ? [tick, s, k] : [tick, s]); if (t.log.
 function found(p, mates) {
   const used = new Set([...towns, ...ruins].map(t => t.name)), free = NAMES.filter(n => !used.has(n)), i = at(p.x, p.y);
   const t = { id: nextId++, x: (p.x | 0) + .5, y: (p.y | 0) + .5, home: i, name: free[ri(free.length)] || 'Шинэтал ' + nextId, color: COLORS[(nextId * 3) % 8], food: 0, water: 0, wood: 0, stone: 0,
-    level: 0, houses: [i], parent: 0, born: tick, pop: mates.length, dry: false, near: {}, lost: 0, born2: 0, hist: [mates.length], log: [], homeless: 0, hungry: 0 };
+    level: 0, houses: [i], bld: { [i]: { k: 'ger', by: p.n, born: tick } }, extra: [], parent: 0, born: tick, pop: mates.length, dry: false, near: {}, lost: 0, born2: 0, hist: [mates.length], log: [], homeless: 0, hungry: 0 };
   const froms = {}; for (const q of mates) if (q.from && townById(q.from)) froms[q.from] = (froms[q.from] || 0) + 1;
   upTown(t); towns.push(t); const why = wdist[i] <= 4 ? 'ус ойрхон' : 'бэлчээр сайтай';
   tlog(t, `Байгуулсан: ${mates.filter(grown).map(q => q.n).slice(0, 5).join(', ')}. Учир нь ${why}`); tally.found++;
   for (const q of mates) { q.t = t.id; q.from = 0; q.lead = 0; q.pion = 0; q.jobT = -9999; q.job = ''; q.home = -1; q.hard = 0; q.g = ''; q.path = null; q.work = 0; note(q, `${t.name} нутгийг үндэслэлцэв`); }
-  news(`Шинэ буудал: ${t.name} (${mates.length} хүн)`, true); scanTown(t);
-  for (const id in froms) { const o = townById(+id), l = tie(o, t, 'moves'); l.moves += froms[id] - 1; if (!t.parent && froms[id] === Math.max(...Object.values(froms))) { t.parent = o.id; l.kin = 1; tlog(t, `Эх суурин: ${o.name}`, 'm'); tlog(o, `Охин суурин үүсэв: ${t.name} (${froms[id]} хүн)`, 'm'); t.know[o.id] = econ(o); o.know[t.id] = econ(t); news(`${o.name} нутгийнхан ${t.name} суурийг үүсгэв`, true); } }
+  news(`Шинэ буудал: ${t.name} (${mates.length} хүн)`, true, t); scanTown(t);
+  for (const id in froms) { const o = townById(+id), l = tie(o, t, 'moves'); l.moves += froms[id] - 1; if (!t.parent && froms[id] === Math.max(...Object.values(froms))) { t.parent = o.id; l.kin = 1; tlog(t, `Эх суурин: ${o.name}`, 'm'); tlog(o, `Охин суурин үүсэв: ${t.name} (${froms[id]} хүн)`, 'm'); t.know[o.id] = econ(o); o.know[t.id] = econ(t); news(`${o.name} нутгийнхан ${t.name} суурийг үүсгэв`, true, t); } }
   return t;
 }
 function joinTown(p, t, how = 'нүүж') { const o = townById(p.from); if (o && o !== t) { tie(o, t, 'moves'); t.know[o.id] = econ(o); } p.mis = null; p.lead = 0; p.pion = 0; p.jobT = -9999; p.job = ''; p.t = t.id; p.home = -1; p.from = 0; p.hard = 0; p.g = ''; p.path = null; p.work = 0; note(p, `${t.name} нутагт ${how} ирэв`); }
 function leaveTown(p, reason) {                     // гэр бүлээрээ хамт нүүнэ
   const t = townById(p.t), fam = family(p).filter(q => q.t === p.t); if (!t) return;
   for (const q of fam) { if (q.mis) { q.mis = null; } q.job = ''; q.jobWhy = ''; q.lead = 0; q.from = t.id; q.fromT = tick + YEAR * 2; q.t = 0; q.home = -1; q.hard = 0; q.g = ''; q.path = null; q.work = 0; q.carry = 0; q.dir = p.dir; note(q, `${t.name} нутгаас нүүв: ${reason}`); }
-  tlog(t, `${p.n}${fam.length > 1 ? ` гэр бүлээрээ (${fam.length})` : ''} нүүв: ${reason}`); tally.moved += fam.length; news(`${t.name}: ${fam.length} хүн нүүв, ${reason}`, true);
+  tlog(t, `${p.n}${fam.length > 1 ? ` гэр бүлээрээ (${fam.length})` : ''} нүүв: ${reason}`); tally.moved += fam.length; news(`${t.name}: ${fam.length} хүн нүүв, ${reason}`, true, p);
 }
 function scanTown(t) {                              // орчноо тандах
   const n = { wood: 0, grass: 0, stone: 0, shore: 0, arable: 0, herd: 0, own: 0, deer: 0 }; t.wd = 99;
@@ -389,8 +387,8 @@ function scanTown(t) {                              // орчноо тандах
 function stepTown(t) {                              // жилд 20 удаа: тооцоо, шат ахих ба буурах
   const mine = people.filter(p => !p.dead && p.t === t.id); t.pop = mine.length;
   if (type[t.home] === WATER) { if (t.houses.length) { t.home = t.houses[0]; t.x = t.home % W + .5; t.y = (t.home / W | 0) + .5; tlog(t, 'Төв нь усанд автаж, шилжив'); } else for (const p of mine) if (p.t) leaveTown(p, 'нутаг нь усанд автав'); }
-  if (!mine.some(p => p.t)) { t.pop = 0; for (const f of t.fields) { plow[f.i] = 0; mark(f.i); } t.fields = []; for (const a of animals) if (a.own === t.id) a.own = 0; tlog(t, 'Эзгүйрсэн'); news(`${t.name} эзгүйрлээ`, true); t.ruin = tick; ruins.push(t); if (ruins.length > 15) ruins.shift(); tally.ruin++; return false; }
-  scanTown(t); growFields(t); for (const h in t.larder) if (!t.houses.includes(+h)) delete t.larder[h]; if (tick % 48 === 0) planTrade(t); t.wood = Math.min(t.wood, 60); t.stone = Math.min(t.stone, 60); t.food *= .997; t.food = Math.min(t.food, 20 + t.pop * 8); t.water = Math.min(t.water, 12 + t.pop * 4);
+  if (!mine.some(p => p.t)) { t.pop = 0; for (const f of t.fields) { plow[f.i] = 0; mark(f.i); } t.fields = []; for (const a of animals) if (a.own === t.id) a.own = 0; tlog(t, 'Эзгүйрсэн'); news(`${t.name} эзгүйрлээ`, true, t); t.ruin = tick; ruins.push(t); if (ruins.length > 15) ruins.shift(); tally.ruin++; return false; }
+  scanTown(t); growFields(t); for (const h in t.larder) if (!t.houses.includes(+h)) delete t.larder[h]; if (tick % 48 === 0) planTrade(t); t.wood = Math.min(t.wood, 60); t.stone = Math.min(t.stone, 60); t.food *= t.extra.some(e => e.k === 'store') ? .9988 : .997; t.food = Math.min(t.food, 20 + t.pop * 8); t.water = Math.min(t.water, 12 + t.pop * 4);
   // Гэрийн хуваарилалт: хосууд, эцэг эх хүүхэд хамт; нэг гэрт 5 хүртэл хүн
   const occ = new Map(t.houses.map(h => [h, 0])); t.homeless = 0;
   for (const p of mine) if (p.home >= 0) { if (occ.has(p.home)) occ.set(p.home, occ.get(p.home) + 1); else p.home = -1; }
@@ -399,19 +397,30 @@ function stepTown(t) {                              // жилд 20 удаа: т�
     if (h < 0) { const c = [...occ].filter(a => a[1] < (p.sp ? 4 : 5)).sort((a, b) => a[1] - b[1])[0]; if (c) h = c[0]; }
     if (h >= 0) { p.home = h; occ.set(h, occ.get(h) + 1); } else t.homeless++;
   }
-  t.occ = Object.fromEntries(occ);
+  t.occ = Object.fromEntries(occ); for (const h in t.bld) if (!t.houses.includes(+h)) delete t.bld[h];
   t.hungry = mine.filter(p => p.hunger > 75 || p.thirst > 75).length;
   // Шат нь бодит хүн ам, зөөсөн чулуунаас хамаарч ахиж, буурна
   const L = LEVELS[t.level + 1];
-  if (L && t.pop >= L.pop && t.stone >= L.stone) { t.stone -= L.stone; t.level++; tlog(t, `${L.name} болж өсөв (${t.pop} хүн)`); news(`${t.name} ${L.name.toLowerCase()} боллоо`, true); }
-  else if (t.level && t.pop < LEVELS[t.level].pop * .55) { t.level--; tlog(t, `${LEVELS[t.level].name} болж буурав (${t.pop} хүн)`); news(`${t.name} ${LEVELS[t.level].name.toLowerCase()} болж буурлаа`, true); }
+  if (L && t.pop >= L.pop && t.stone >= L.stone) { t.stone -= L.stone; t.level++; tlog(t, `${L.name} болж өсөв (${t.pop} хүн)`); news(`${t.name} ${L.name.toLowerCase()} боллоо`, true, t); }
+  else if (t.level && t.pop < LEVELS[t.level].pop * .55) { t.level--; tlog(t, `${LEVELS[t.level].name} болж буурав (${t.pop} хүн)`); news(`${t.name} ${LEVELS[t.level].name.toLowerCase()} болж буурлаа`, true, t); }
   if (tick % YEAR === 0) { t.prev = t.cur; t.cur = newFlow(); t.hist.push(t.pop); if (t.hist.length > 80) t.hist.shift(); }
   return true;
+}
+/* Гэрээс гадна барих зүйл: хашаа, агуулах, гэрийг модон байшин болгох. Бүгд мод, чулуу зарцуулна */
+const RAISE = { pen: ['Малын хашаа', 5], store: ['Хүнсний агуулах', 7], house: ['Модон байшин', 6] };
+function project(t) {
+  if (needHouse(t) || t.wood < 9) return null; const has = k => t.extra.some(e => e.k === k);
+  if (!has('pen') && t.near.own >= 5) return 'pen'; if (!has('store') && t.pop >= 8 && t.food > 30) return 'store';
+  const done = t.houses.filter(h => (t.bld[h] || {}).k === 'house').length; return t.level >= 1 && done < t.houses.length * Math.min(.9, t.level * .32) && (t.stone >= 2 || !t.near.stone) && t.wood >= (t.near.stone ? 9 : 11) ? 'house' : null;
+}
+function raisePlace(t, k) {
+  if (k === 'house') return t.houses.find(h => (t.bld[h] || {}).k !== 'house'); let b = -1, s = 99;
+  flood(t.home, 9, (i, d) => { if (d < 3 || type[i] !== STEPPE && type[i] !== DESERT) return false; const x = i % W, y = i / W | 0, m = k === 'pen' ? 2 : 1; for (let v = -m; v <= m; v++) for (let u = -m; u <= m; u++) { if (!inside(x + u, y + v)) return false; const j = i + v * W + u; if (type[j] === WATER || type[j] === MOUNT || plow[j] || towns.some(o => o.houses.includes(j) || o.extra.some(e => e.i === j))) return false; } const v = d + hash(i) * 2; if (v < s) { s = v; b = i; } return false; }); return b;
 }
 function housePlace(t) {
   const cx = t.home % W, cy = t.home / W | 0; let best = 99, r = -1; flood(t.home, 12, () => false); const s0 = stamp;
   for (let dy = -6; dy <= 6; dy += 2) for (let dx = -8; dx <= 8; dx += 2) { const x = cx + dx + (dy / 2 & 1), y = cy + dy; if (!inside(x, y) || y < 1) continue; const i = y * W + x;
-    if (bStamp[i] !== s0 || type[i] === MOUNT || type[i] === DRY || plow[i] || towns.some(o => o.houses.includes(i))) continue;
+    if (bStamp[i] !== s0 || type[i] === MOUNT || type[i] === DRY || plow[i] || towns.some(o => o.houses.includes(i) || o.extra.some(e => Math.abs(e.i % W - x) < 3 && Math.abs((e.i / W | 0) - y) < 3))) continue;
     const s = Math.hypot(dx, dy * 1.2) + hash(i) * 2.2 + (type[i] === FOREST ? 1 : 0); if (s < best) { best = s; r = i; } }
   return r;
 }
@@ -439,8 +448,8 @@ const made = (p, k, v) => { p.made[k] = (p.made[k] || 0) + v; };
 function jobScores(p, t) {
   const n = t.near, c = {}; let w = 0; for (const q of people) if (q.t === t.id && !q.dead && q !== p && q.age >= 16) { w++; if (q.job) c[q.job] = (c[q.job] || 0) + 1; }
   const food = clamp(1.35 - t.food / (t.pop * 5), .18, 1.3), house = needHouse(t), L = LEVELS[t.level + 1], s = {};
-  const avail = { gather: Math.min(1, (n.grass + n.shore) / 50 + n.deer / 12), farm: n.arable + t.fields.length < 5 ? 0 : Math.min(1.1, (n.arable + t.fields.length * 3) / 24), herd: Math.min(1.1, n.herd / 6), wood: Math.min(1, n.wood / 12), build: house && (t.wood >= 5 || n.wood) ? 1 : L && L.stone > t.stone && n.stone ? .7 : t.wood >= 5 ? .5 : 0 };
-  const need = { gather: food * .9, farm: food, herd: food, wood: house && t.wood < 10 ? 1.2 : t.wood < 22 ? .5 : .08, build: house && (t.wood >= 5 || n.wood) ? 1 : L && L.stone > t.stone && n.stone ? .5 : .07 };
+  const avail = { gather: Math.min(1, (n.grass + n.shore) / 50 + n.deer / 12), farm: n.arable + t.fields.length < 5 ? 0 : Math.min(1.1, (n.arable + t.fields.length * 3) / 24), herd: Math.min(1.1, n.herd / 6), wood: Math.min(1, n.wood / 12), build: house && (t.wood >= 5 || n.wood) ? 1 : L && L.stone > t.stone && n.stone ? .7 : t.wood >= 5 ? .6 : 0 };
+  const need = { gather: food * .9, farm: food, herd: food, wood: house && t.wood < 10 ? 1.2 : t.wood < 22 ? .5 : .08, build: house && (t.wood >= 5 || n.wood) ? 1 : L && L.stone > t.stone && n.stone || project(t) ? .5 : .07 };
   for (const k in JOBS) s[k] = avail[k] * need[k] * (.45 + p.sk[k] / 100) / (1 + (c[k] || 0) / (w * .16 + .7)); return s;
 }
 function chooseJob(p, t) {
@@ -499,8 +508,8 @@ function bargain(p) {
     const room = he.d[g] + 4;
     if (y && he.d[g] > 1 && Math.min(v, Math.min(m.n, room) * PRICE[g]) >= 2) { const val = Math.min(v, Math.min(m.n, room) * PRICE[g]), give = val / PRICE[g], get = val / PRICE[y];
       o[g] += give; o[y] -= get; m.n -= give; m.want = y; m.got = get; flow(o, g, 2, give); flow(o, y, 3, get); flow(t, g, 3, give); l.trades++; l.vol += val; l.last = tick; tally.trade = (tally.trade || 0) + 1; ok = true;
-      const a = `${GOODS[g]} ${r1(give)}`, b = `${GOODS[y]} ${r1(get)}`; tlog(o, `${t.name}: ${a} авч, ${b} өгөв. Ирсэн хүн ${p.n}`, 't'); m.deal = `${o.name}: ${a} өгч, ${b} авав`; note(p, `Солилцоо хийв. ${m.deal}`, 't'); news(`Солилцоо: ${t.name} ${a}, ${o.name} ${b}`, true); made(p, 'trade', 1); }
-    else if (m.aid && he.d.food > 0) { const give = Math.min(m.n, room); o.food += give; m.n -= give; flow(o, 'food', 2, give); flow(t, 'food', 3, give); l.vol += give; l.last = tick; ok = true; m.deal = `${o.name}: тусламж болгож хүнс ${r1(give)} өгөв`; tlog(o, `${t.name}: тусламжийн хүнс ${r1(give)} ирэв. Авчирсан ${p.n}`, 't'); note(p, m.deal, 't'); news(`Тусламж: ${t.name}, ${o.name} руу хүнс ${r1(give)}`, true); }
+      const a = `${GOODS[g]} ${r1(give)}`, b = `${GOODS[y]} ${r1(get)}`; tlog(o, `${t.name}: ${a} авч, ${b} өгөв. Ирсэн хүн ${p.n}`, 't'); m.deal = `${o.name}: ${a} өгч, ${b} авав`; note(p, `Солилцоо хийв. ${m.deal}`, 't'); news(`Солилцоо: ${t.name} ${a}, ${o.name} ${b}`, true, o); made(p, 'trade', 1); }
+    else if (m.aid && he.d.food > 0) { const give = Math.min(m.n, room); o.food += give; m.n -= give; flow(o, 'food', 2, give); flow(t, 'food', 3, give); l.vol += give; l.last = tick; ok = true; m.deal = `${o.name}: тусламж болгож хүнс ${r1(give)} өгөв`; tlog(o, `${t.name}: тусламжийн хүнс ${r1(give)} ирэв. Авчирсан ${p.n}`, 't'); note(p, m.deal, 't'); news(`Тусламж: ${t.name}, ${o.name} руу хүнс ${r1(give)}`, true, o); }
     else if (l.visits < 3) note(p, `${o.name}: солих тохирох бараа олдсонгүй`, 't');
   } else if (l.visits < 2) { note(p, `Анх айлчлав: ${o.name}`, 't'); tlog(o, `${t.name} нутгаас ${p.n} айлчлан ирэв`, 't'); }
   m.seen = econ(o); p.soc = 0; return ok;
@@ -516,7 +525,7 @@ function growFields(t) {
   for (const f of t.fields) { grass[f.i] = 0; if (!f.g) continue; const w = wdist[f.i], x = f.i % W, y = f.i / W | 0, wet = Math.max(moist[f.i], w < 3 ? .85 : w < 6 ? .65 : .25) * (skyAt('dry', x, y) ? .08 : 1) / Math.sqrt(rules.heat);
     if (sv === 3) { f.g = 0; t.frost = tick; } else f.g = Math.min(1, f.g + [.13, .17, .1][sv] * wet * rules.fert); if (skyAt('storm', x, y) && rnd() < .3) f.g = Math.min(f.g, .05); }
 }
-function fieldPlace(t) { let b = -1, s = 99; flood(t.home, 10, (i, d) => { if (d < 3 || type[i] !== STEPPE || wdist[i] > 5 || wdist[i] < 2 || plow[i] || grass[i] < .15) return false; const x = i % W, y = i / W | 0; if (towns.some(o => o.houses.some(h => Math.abs(h % W - x) < 2 && Math.abs((h / W | 0) - y) < 2))) return false;
+function fieldPlace(t) { let b = -1, s = 99; flood(t.home, 10, (i, d) => { if (d < 3 || type[i] !== STEPPE || wdist[i] > 5 || wdist[i] < 2 || plow[i] || grass[i] < .15) return false; const x = i % W, y = i / W | 0; if (towns.some(o => [...o.houses, ...o.extra.map(e => e.i)].some(h => Math.abs(h % W - x) < 2 && Math.abs((h / W | 0) - y) < 3))) return false;
     let by = 0; for (let k = 0; k < 4; k++) { const j = i + D8[k][0] + D8[k][1] * W; if (plow[j]) by++; } const v = d - by * 2.5 + hash(i); if (v < s) { s = v; b = i; } return false; }); return b; }
 
 /* Мэргэжлийн ажлууд. f < 1 бол тусалж байгаа хүн */
@@ -539,6 +548,7 @@ function workOptions(p, t, add, c, ff) {
   if (n.wood && t.wood + 2 * (c.wood || 0) < (j === 'wood' ? 26 : house ? 8 : 4)) add((house && t.wood < 8 ? 56 : 44) * W8('wood'), () => go(p, 18, i => type[i] === FOREST && wood[i] > .3 && rnd() < .4) && set(p, 'wood', 24, `Модны нөөц: ${t.wood | 0}`));
   const stoneCost = t.level >= 3 ? 1 : 0;
   if (house && t.wood >= 5 && t.stone >= stoneCost && t.food > t.pop * .6 && t.water > t.pop * .3 && (c.build || 0) < 1 + (t.homeless > 5)) add(64 * W8('build'), () => { const h = housePlace(t); return h >= 0 && goTo(p, h, 30) && set(p, 'build', 60, t.homeless ? `Гэргүй хүн: ${t.homeless}` : 'Гэрүүд дүүрсэн', h); });
+  { const k = project(t); if (k && !c.raise) add(60 * W8('build'), () => { const i = raisePlace(t, k); if (!(i >= 0) || !goTo(p, i, 30)) return false; p.pj = k; return set(p, 'raise', 70, `${RAISE[k][0]} барина`, i); }); }
   if (t.level > 0 && n.stone && t.stone + 1.5 * (c.stone || 0) < (j === 'build' ? (LEVELS[t.level + 1] || { stone: 20 }).stone + 12 : 8)) add((j === 'build' ? 40 : 14), () => go(p, 18, i => type[i] === MOUNT && rnd() < .5) && set(p, 'stone', 30, `Чулууны нөөц: ${t.stone | 0}`));
   if (t.plan && !p.mis && p.age >= 18 && p.age < 62 && p.health > 65 && !p.preg && !people.some(q => q !== p && q.t === t.id && q.g === 'load')) add(50 + (p.trait === 'аялагч' ? 18 : p.trait === 'нийтэч' ? 10 : 0), () => { const o = townById(t.plan.to); return o && goTo(p, t.home, 30) && set(p, 'load', 10, t.plan.good ? `${o.name}: ${GOODS[t.plan.good]} хүргэж солилцоно` : `${o.name}: анх айлчилж нөөцийг нь мэднэ`); });
 }
@@ -558,7 +568,7 @@ function upPerson(p) {
   if (!p.sk) p.sk = newSkills(); for (const k in JOBS) if (!(p.sk[k] >= 0)) p.sk[k] = 10; if (!GOALS[p.g]) { p.g = ''; p.path = null; p.work = 0; } return p;
 }
 function upTown(t) {
-  const d = { fields: [], larder: {}, know: {}, sent: {}, plan: null, cur: null, prev: null, parent: 0, log: [], hist: [], lost: 0, born2: 0, homeless: 0, hungry: 0, water: 0, food: 0, wood: 0, stone: 0, wd: 5, frost: 0 }; for (const k in d) if (t[k] == null) t[k] = d[k];
+  const d = { bld: {}, extra: [], fields: [], larder: {}, know: {}, sent: {}, plan: null, cur: null, prev: null, parent: 0, log: [], hist: [], lost: 0, born2: 0, homeless: 0, hungry: 0, water: 0, food: 0, wood: 0, stone: 0, wd: 5, frost: 0 }; for (const k in d) if (t[k] == null) t[k] = d[k];
   if (!t.cur) t.cur = newFlow(); t.near = { wood: 0, grass: 0, stone: 0, shore: 0, arable: 0, herd: 0, own: 0, deer: 0, ...t.near }; return t;
 }
 
@@ -573,6 +583,7 @@ const GOALS = { // [явж байхдаа, хийж байхдаа]
   water: ['Ус авахаар явна', 'Ус савлаж байна'], gather: ['Ургамал, жимс түүхээр явна', 'Ургамал, жимс түүж байна'], fish: ['Загасчлахаар явна', 'Загасчилж байна'], milk: ['Мал саахаар явна', 'Мал сааж байна'], hunt: ['Буга агнахаар явна', 'Ан хийж байна'],
   wood: ['Мод бэлдэхээр явна', 'Мод бэлдэж байна'], stone: ['Чулуу авахаар явна', 'Чулуу цуглуулж байна'], build: ['Гэр барихаар явна', 'Гэр барьж байна'], haul: ['Олзоо гэр рүүгээ зөөж явна', 'Ачаагаа буулгаж байна'],
   sow: ['Тариа тарихаар явна', 'Тариа тарьж байна'], reap: ['Ургац хураахаар явна', 'Ургац хурааж байна'], plow: ['Шинэ талбай руу явна', 'Талбай хагалж байна'], tame: ['Зэрлэг мал руу явна', 'Мал гаршуулж байна'], cull: ['Сүрэг рүүгээ явна', 'Идэш бэлтгэж байна'],
+  raise: ['Барилгын газар руу явна', 'Барилга барьж байна'],
   load: ['Ачаагаа авахаар төв рүү явна', 'Ачаагаа ачиж байна'], trade: ['Өөр суурин руу аялж явна', 'Бараагаа тохиролцож байна'], tradeBack: ['Аяллаас буцаж явна', 'Ачаагаа буулгаж байна'],
   meet: ['Хүнтэй уулзахаар явна', 'Мэндэлж байна'], chat: ['Ярилцаж байна', 'Ярилцаж байна'], family: ['Гэр бүл дээрээ очиж явна', 'Гэр бүлтэйгээ байна'], rest: ['Амрахаар явна', 'Амарч байна'], play: ['Тоглохоор гүйж явна', 'Тоглож байна'],
   follow: ['Гэр бүлээ дагаж явна', 'Гэр бүлийнхээ дэргэд байна'], join: ['Суурин руу нүүж явна', 'Шинэ нутагтаа ирлээ'], settle: ['Суурьших газар руу явна', 'Нутаг сонгож байна'], camp: ['Буудаллаж байна', 'Буудаллаж, нөхөд хүлээж байна'], seek: ['Хүмүүс хайж явна', 'Хүмүүс хайж байна'], explore: ['Шинэ газар хайж явна', 'Орчноо ажиглаж байна'],
@@ -682,7 +693,8 @@ function finish(p) {
       else if (g === 'cull') { if (a.own === p.t) { a.dead = true; load('food', 5 * prac('herd')); } } else { a.dead = true; if (!p.hunted) { p.hunted = 1; note(p, 'Анхны буга агналаа', 'w'); } load('food', 4.5 * prac('gather')); } break; }
     case 'wood': if (type[i] === FOREST) { wood[i] -= .2; if (wood[i] <= .05) { setTile(i, STEPPE); grass[i] = .35; } load('wood', 2 * prac('wood')); } break;
     case 'stone': if (type[i] === MOUNT) load('stone', 1.5 * prac('build')); break;
-    case 'build': if (t && t.wood >= 5 && !t.houses.includes(p.gt) && type[i] !== WATER) { const sc = t.level >= 3 ? 1 : 0; if (t.stone < sc) break; t.wood -= 5; t.stone -= sc; flow(t, 'wood', 1, 5); flow(t, 'stone', 1, sc); prac('build'); made(p, 'house', 1); t.houses.push(p.gt); if (type[p.gt] === FOREST) setTile(p.gt, STEPPE); note(p, `Гэр барив, ${t.name}`, 'w'); if (t.houses.length < 4 || t.houses.length % 5 === 0) tlog(t, `${t.houses.length} дэх гэрийг ${p.n} барив`); } break;
+    case 'build': if (t && t.wood >= 5 && !t.houses.includes(p.gt) && type[i] !== WATER) { const sc = t.level >= 3 ? 1 : 0; if (t.stone < sc) break; t.wood -= 5; t.stone -= sc; flow(t, 'wood', 1, 5); flow(t, 'stone', 1, sc); prac('build'); made(p, 'house', 1); t.houses.push(p.gt); t.bld[p.gt] = { k: 'ger', by: p.n, born: tick }; if (type[p.gt] === FOREST) setTile(p.gt, STEPPE); note(p, `Гэр барив, ${t.name}`, 'w'); if (t.houses.length < 4 || t.houses.length % 5 === 0) tlog(t, `${t.houses.length} дэх гэрийг ${p.n} барив`); } break;
+    case 'raise': { const k = p.pj; if (!t || !RAISE[k] || i !== p.gt || project(t) !== k) break; const st = k === 'house' && t.near.stone ? 2 : 0; t.wood -= RAISE[k][1]; t.stone -= st; flow(t, 'wood', 1, RAISE[k][1]); flow(t, 'stone', 1, st); prac('build'); if (k === 'house') t.bld[i] = { ...t.bld[i], k: 'house', by: p.n, born: tick }; else t.extra.push({ i, k, by: p.n, born: tick }); made(p, 'raised', 1); mark(i); note(p, `${RAISE[k][0]} барив, ${t.name}`, 'w'); tlog(t, `${RAISE[k][0]}: ${p.n} барив`, 'w'); news(`${t.name}: ${RAISE[k][0].toLowerCase()} баригдлаа`, true, { x: i % W, y: i / W | 0 }); break; }
     case 'haul': if (t && i === t.home) { let v = p.carry; flow(t, p.cargo, 0, v); made(p, p.cargo, v);
       if (p.cargo === 'food' && p.home >= 0) { const room = Math.max(0, 4 - (t.larder[p.home] || 0)), mine = Math.min(room, v * .35); t.larder[p.home] = (t.larder[p.home] || 0) + mine; v -= mine; }  // гуравны нэг орчим нь гэр бүлд, үлдсэн нь суурингийн агуулахад
       t[p.cargo] += v; } p.carry = 0; p.cargo = ''; break;
@@ -757,7 +769,7 @@ function waterNews(list) {
   for (const p of people) { if (p.age < 10) continue; let b = -1, d = 40; for (const w of list) if (type[w] === WATER) { const e = Math.hypot(w % W - p.x, (w / W | 0) - p.y); if (e < d) { d = e; b = w; } } if (b < 0) continue;
     const t = townById(p.t), far = t ? t.dry || t.wd > 8 : true; if (!far) continue; let s = -1; for (const [dx, dy] of D8) { const x = b % W + dx, y = (b / W | 0) + dy; if (inside(x, y) && shore(y * W + x)) s = y * W + x; } if (s < 0) continue;
     if (wdist[at(p.x, p.y)] > 4 || t) { p.w = s; n++; note(p, 'Шинэ ус урсахыг холоос харав'); if (t) p.hard += 5; else { p.news = tick; if (!['drink', 'flee', 'shelter'].includes(p.g)) { p.path = null; p.work = 0; p.g = ''; } } } }
-  if (n) news(`${n} хүн шинэ усыг анзаарав`, true);
+  if (n) news(`${n} хүн шинэ усыг анзаарав`, true, { x: list[list.length >> 1] % W, y: list[list.length >> 1] / W | 0 });
 }
 
 /* ============================================================
@@ -786,8 +798,8 @@ function stepNature() {
     else if (c.k === 'dry') for (let n = 0; n < 11; n++) { const i = spot(); if (i < 0) continue; moist[i] = 0;
         if (type[i] === WATER) { let land = 0; for (let k = 0; k < 8; k++) { const X = i % W + D8[k][0], Y = (i / W | 0) + D8[k][1]; if (inside(X, Y) && type[Y * W + X] !== WATER) land = 1; } if (land ? rnd() < .4 : rnd() < .02) setTile(i, DRY); }
         else if (type[i] === STEPPE || type[i] === FOREST) { const o = bucket(i); grass[i] = Math.max(0, grass[i] - .07); if (bucket(i) !== o) mark(i); if (type[i] === STEPPE && grass[i] < .02 && rnd() < .004 && !towns.some(t => t.houses.includes(i))) setTile(i, DESERT); } }
-    else if (c.k === 'storm') for (const t of towns) if (Math.hypot(t.x - c.x, t.y - c.y) < c.r + 4) { const b = t.houses.length; t.houses = t.houses.filter(h => Math.hypot(h % W + .5 - c.x, (h / W | 0) + .5 - c.y) > c.r || rnd() > .0022); t.food *= .9985;
-        if (t.houses.length < b) { for (const p of people) if (p.t === t.id && !t.houses.includes(p.home)) p.home = -1; tlog(t, `Шуурга гэр нураав, ${t.houses.length} үлдэв`); news(`${t.name}: шуурга гэр нураав`, true); } }
+    else if (c.k === 'storm') for (const t of towns) if (Math.hypot(t.x - c.x, t.y - c.y) < c.r + 4) { const b = t.houses.length; t.houses = t.houses.filter(h => Math.hypot(h % W + .5 - c.x, (h / W | 0) + .5 - c.y) > c.r || rnd() > (t.bld[h] && t.bld[h].k === 'house' ? .0006 : .0022)); t.food *= .9985;
+        if (t.houses.length < b) { for (const p of people) if (p.t === t.id && !t.houses.includes(p.home)) p.home = -1; tlog(t, `Шуурга гэр нураав, ${t.houses.length} үлдэв`); news(`${t.name}: шуурга гэр нураав`, true, t); } }
   }
   for (const a of animals) if (skyAt('storm', a.x, a.y)) a.e -= .0022;
   sky = sky.filter(c => c.t > 0);
@@ -797,7 +809,7 @@ function step() {
   for (const a of animals) if (!a.dead && !stepAnimal(a)) a.dead = true;
   for (const p of people.slice()) if (!p.dead) { stepPerson(p); if (!p.dead && (tick + p.id) % 24 === 0) pulse(p); }
   animals = animals.filter(a => !a.dead); if (people.some(p => p.dead)) people = people.filter(p => !p.dead);
-  if (tick % 24 === 0) { towns = towns.filter(stepTown); stepLinks(); }
+  if (tick % 24 === 0) { towns = towns.filter(stepTown); stepLinks(); yards(); }
   if (sel && sel.k === 'a' && sel.o.dead) select(null);
 }
 
@@ -805,136 +817,254 @@ function step() {
    9. ПИКСЕЛ ЗУРАГ
    ============================================================ */
 const cv = document.getElementById('map'), g = cv.getContext('2d');
-const PW = W * TS, PH = H * TS, land = document.createElement('canvas'); land.width = PW; land.height = PH;
-const lg = land.getContext('2d'), tileImg = lg.createImageData(TS, TS);
-const src = new Uint16Array(PW * PH), grain = new Uint8Array(PW * PH);   // пиксел бүр аль нүдэнд хамаарах (эрэг муруй гарна)
-{ const a = makeNoise(5), b = makeNoise(99), c = makeNoise(3);
-  for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) { const p = y * PW + x;
-    const u = x / TS + (a(x / 9, y / 9) - .5) * 1.1 + (a(x / 3, y / 3) - .5) * .3, v = y / TS + (b(x / 9, y / 9) - .5) * 1.1 + (b(x / 3, y / 3) - .5) * .3;
-    src[p] = clamp(v | 0, 0, H - 1) * W + clamp(u | 0, 0, W - 1); grain[p] = (c(x / 5, y / 5) * .6 + hash(p) * .4) * 255; } }
+/* Газрын давхарга ба бүх дүрс нэг ижил нягттай: дэлхийн 1 нэгж = зургийн 2 пиксел */
+const LS = 2, AT = TS * LS, PW = W * TS, PH = H * TS, land = document.createElement('canvas'); land.width = PW * LS; land.height = PH * LS;
+const lg = land.getContext('2d'), tileImg = lg.createImageData(AT, AT), tileBuf = tileImg.data;
+/* Давтагддаг шуугианы хүснэгт (20 нүд тутамд): эргийн муруй, өвсний толбо, ширхэгшил */
+const NP = AT * 20, nU = new Float32Array(NP * NP), nV = new Float32Array(NP * NP), nG = new Float32Array(NP * NP), nL = new Float32Array(NP * NP), nS = new Uint8Array(NP * NP);
+{ const layer = (out, seed, sc) => { const M = NP / sc, v = (x, y) => hash(Math.imul(x % M, 374761) + Math.imul(y % M, 668265263) + seed | 0), s = t => t * t * (3 - 2 * t);
+    for (const [cell, amp] of [[sc, 1]]) for (let y = 0; y < NP; y++) { const b = y / cell | 0, w = s(y / cell - b); for (let x = 0; x < NP; x++) { const a = x / cell | 0, u = s(x / cell - a); out[y * NP + x] += amp * ((v(a, b) * (1 - u) + v(a + 1, b) * u) * (1 - w) + (v(a, b + 1) * (1 - u) + v(a + 1, b + 1) * u) * w - .5); } } };
+  layer(nU, 5, 40); layer(nV, 99, 40); layer(nL, 31, 96); layer(nG, 3, 8); const tu = new Float32Array(NP * NP), tv = new Float32Array(NP * NP); layer(tu, 17, 12); layer(tv, 23, 12);
+  for (let i = 0; i < NP * NP; i++) { nU[i] = nU[i] * 1.15 + tu[i] * .34; nV[i] = nV[i] * 1.15 + tv[i] * .34; nS[i] = hash(i * 7 + 1) * 256; } }
 const hex = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
-const GRASS = ['#cdb766', '#bdb660', '#a5b458', '#8cae50', '#76a64a', '#669d47', '#5f9845'].map(hex);
-const C = { deep: hex('#24709a'), mid: hex('#3187ae'), sh: hex('#52a9c2'), foam: hex('#c4e8e4'), bank: hex('#d9c88c'), des: hex('#e6c27c'), des2: hex('#dcb36a'), dirt: hex('#b99663'), mud: hex('#a88a63'), crack: hex('#7d6346'), rock: hex('#918f86'), rock2: hex('#837f78') };
-const queued = new Uint8Array(N), queue = []; const mark = i => { if (!queued[i]) { queued[i] = 1; queue.push(i); } };
+const GRASS = ['#d8b96a', '#cdb862', '#b9b558', '#a3b04e', '#8da749', '#7b9c45', '#6c9142'].map(hex), FALL = ['#d6ae60', '#d4ac56', '#cda650', '#c0a04a', '#ae9845', '#9c9042', '#8b8840'].map(hex);
+const SEA = ['#8cc9b4', '#6db8ae', '#52a3a6', '#418f9c', '#357d91', '#2c6c84'].map(hex);
+const C = { foam: hex('#e6f0dc'), wet: hex('#b99a63'), sand: hex('#dcc48a'), des: hex('#ecca86'), des2: hex('#dfb56c'), des3: hex('#f4d89c'), dirt: hex('#c39b66'), dirt2: hex('#ad8555'), cob: hex('#b9ad98'), cob2: hex('#8f8472'), mud: hex('#b09068'), crack: hex('#80654a'), rock: hex('#a39a8c'), rock2: hex('#8b8378'), rock3: hex('#b8ae9d'), floor: hex('#6f8040'), floor2: hex('#80753f'), snow: hex('#f1f2ec'), snow2: hex('#dbe4e6') };
+const queued = new Uint8Array(N), queue = [], mark = i => { if (!queued[i]) { queued[i] = 1; queue.push(i); } };
+const yard = new Float32Array(N);                   // суурингийн талбай, барилга хоорондын зам (барилгын өгөгдлөөс тооцно)
+const decor = new Array(N).fill(null);              // нүд бүрийн мод, зэгс, чулуу
+const T5 = new Uint8Array(25), D5 = new Float32Array(25); let landSeason = 0;
 function paintTile(i) {
-  const x0 = i % W * TS, y0 = (i / W | 0) * TS, d = tileImg.data; let o = 0;
-  for (let y = y0; y < y0 + TS; y++) for (let x = x0; x < x0 + TS; x++, o += 4) {
-    const p = y * PW + x, s = src[p], t = type[s], n = grain[p] / 255; let c;
-    const near = r => (x >= r ? type[src[p - r]] : t) === WATER || (x < PW - r ? type[src[p + r]] : t) === WATER || (y >= r ? type[src[p - r * PW]] : t) === WATER || (y < PH - r ? type[src[p + r * PW]] : t) === WATER;
-    const shore = r => (x >= r && type[src[p - r]] !== WATER) || (x < PW - r && type[src[p + r]] !== WATER) || (y >= r && type[src[p - r * PW]] !== WATER) || (y < PH - r && type[src[p + r * PW]] !== WATER);
-    if (t === WATER) c = shore(1) ? C.foam : shore(4) ? C.sh : shore(12) || n > .62 ? C.mid : C.deep;
-    else if (near(1) && t !== MOUNT) c = C.bank;
-    else if (t === DRY) c = (x * 3 + (n * 4 | 0)) % 11 < 1.5 || (y * 2 + (grain[p] & 3)) % 9 < 1 ? C.crack : C.mud;
-    else if (t === DESERT) c = (Math.sin((x * .35 + y * 1.1 + n * 5) * .55) > .72) ? C.des2 : C.des;
-    else if (t === MOUNT) c = n > .5 ? C.rock : C.rock2;
-    else if (worn[s] > .12 + n * .75) c = C.dirt;
-    else c = GRASS[clamp(grass[s] * 6 + (n - .5) * 2.2 | 0, 0, 6)];
-    const k = t === FOREST ? .86 : 1, j = t === WATER ? 0 : (n - .5) * 12;
-    d[o] = c[0] * k + j; d[o + 1] = c[1] * k + j; d[o + 2] = c[2] * k + j; d[o + 3] = 255;
+  const tx = i % W, ty = i / W | 0, gx = tx * AT, gy = ty * AT; let wet = 0;
+  for (let b = 0; b < 5; b++) for (let a = 0; a < 5; a++) { const t = type[clamp(ty + b - 2, 0, H - 1) * W + clamp(tx + a - 2, 0, W - 1)]; T5[b * 5 + a] = t; if (t === WATER) wet++; }
+  if (wet) for (let b = 0; b < 5; b++) for (let a = 0; a < 5; a++) { let c = 0; for (let q = -2; q < 3; q++) for (let p = -2; p < 3; p++) if (type[clamp(ty + b - 2 + q, 0, H - 1) * W + clamp(tx + a - 2 + p, 0, W - 1)] === WATER) c++; D5[b * 5 + a] = c / 25; }
+  let spare = STEPPE; for (const k of [12, 7, 11, 13, 17, 6, 8, 16, 18]) if (T5[k] !== WATER) { spare = T5[k]; break; }
+  const sn = landSeason === 3, G = landSeason === 2 ? FALL : GRASS, d = tileBuf; let o = 0;
+  for (let y = 0; y < AT; y++) for (let x = 0, q = ((gy + y) % NP) * NP + gx % NP; x < AT; x++, o += 4) {
+    const p = q + x - (gx % NP + x >= NP ? NP : 0), n = nG[p], lo = nL[p], sp = nS[p], u = 2 + (x + .5) / AT + nU[p], v = 2 + (y + .5) / AT + nV[p]; let c, j = n * 10, white = .62;
+    const lu = u + nU[p] * .55, lv = v + nV[p] * .55; let t = T5[(lv | 0) * 5 + (lu | 0)], m = -1, dp = 0;
+    if (wet) { const a = u - .5 | 0, b = v - .5 | 0, fu = u - .5 - a, fv = v - .5 - b, k = b * 5 + a, w0 = (1 - fu) * (1 - fv), w1 = fu * (1 - fv), w2 = (1 - fu) * fv, w3 = fu * fv;
+      m = (T5[k] === WATER ? w0 : 0) + (T5[k + 1] === WATER ? w1 : 0) + (T5[k + 5] === WATER ? w2 : 0) + (T5[k + 6] === WATER ? w3 : 0) - .42 + n * .07; dp = D5[k] * w0 + D5[k + 1] * w1 + D5[k + 5] * w2 + D5[k + 6] * w3; }
+    if (m > 0) { const e = Math.min(m * 2.6, 1) * .42 + dp * .72 + lo * .22 + n * .06; c = SEA[clamp(e * 5.4 | 0, 0, 5)]; j = 0; white = m < .13 ? .6 : 0; if (m < .045 && lo + n * .6 > -.05) c = C.foam; }
+    else { if (t === WATER) t = spare;
+      if (m > -.1 && t !== MOUNT) { c = m > -.045 ? C.wet : C.sand; white = .4; }
+      else if (t === DRY) c = Math.abs(lo * 9 % 1) < .13 || Math.abs((lo * 5 + n * 2) % 1) < .07 ? C.crack : C.mud;
+      else if (t === DESERT) { const s = Math.sin((x + gx) * .07 + (y + gy) * .34 + lo * 9); c = s > .72 ? C.des3 : s < -.62 ? C.des2 : C.des; }
+      else if (t === MOUNT) c = n + lo * .6 > .16 ? C.rock3 : n + lo * .4 < -.18 ? C.rock2 : C.rock;
+      else { const k = clamp(ty + (lv | 0) - 2, 0, H - 1) * W + clamp(tx + (lu | 0) - 2, 0, W - 1), yd = yard[k], tr = Math.max(worn[k] * .9, Math.min(yd, 1));
+        if (tr > .08 && tr > .32 + n * .8 + lo * .25) { if (yd > 1.4) { const r = (gy + y) % 5, cx = (gx + x + ((gy + y) / 5 | 0) * 3) % 6; c = r === 0 || cx === 0 ? C.cob2 : C.cob; } else c = tr > .62 + n * .6 ? C.dirt : C.dirt2; white = .45; }
+        else { c = G[clamp(grass[k] * 5.6 + .5 + n * 1.5 + lo * 2.6 | 0, 0, 6)]; if (t === FOREST) c = n + lo > .12 ? C.floor2 : C.floor; if (sp > 246) j += 16; else if (sp < 9) j -= 18; } } }
+    let r = c[0] + j, gg = c[1] + j, bb = c[2] + j * .7;
+    if (sn && white) { const s = n + lo * .7 > .3 ? C.snow2 : C.snow, k = clamp(white + n * .5, 0, .92); r += (s[0] - r) * k; gg += (s[1] - gg) * k; bb += (s[2] - bb) * k; }
+    d[o] = r; d[o + 1] = gg; d[o + 2] = bb; d[o + 3] = 255;
   }
-  lg.putImageData(tileImg, x0, y0);
+  lg.putImageData(tileImg, gx, gy);
+  // Тал нутгийн өвс, цэцэг, чулуу
+  if (type[i] === STEPPE && !plow[i] && worn[i] < .2 && yard[i] < .2 && T5[7] !== WATER && T5[11] !== WATER && T5[13] !== WATER && T5[17] !== WATER) {
+    const h = hash(i + 40), n = h < .5 ? 1 + (hash(i + 41) * 3 | 0) : 0; for (let k = 0; k < n; k++) { const l = hash(i * 5 + k + 60), s = l < .62 || grass[i] < .4 || landSeason > 1 ? TUFT[landSeason === 3 ? 2 : landSeason === 2 || grass[i] < .4 ? 1 : 0] : FLOWER[hash(i + 70) * 4 | 0]; lg.drawImage(s, gx + (hash(i * 3 + k + 80) * (AT - 8) | 0), gy + (hash(i * 3 + k + 90) * (AT - 7) | 0)); } if (h > .965) lg.drawImage(PEBBLE, gx + 7, gy + 9); }
 }
-function paintAll() { for (let i = 0; i < N; i++) paintTile(i); queue.length = 0; queued.fill(0); }
-function flush(max) { let n = Math.min(max, queue.length); while (n--) { const i = queue.shift(); queued[i] = 0; paintTile(i); } }
+function paintAll() { landSeason = season(); decor.fill(null); yards(true); for (let i = 0; i < N; i++) paintTile(i); queue.length = 0; queued.fill(0); }
+function flush(max) { if (season() !== landSeason) { landSeason = season(); for (let i = 0; i < N; i++) mark(i); } const b = queue.splice(0, max); for (const i of b) { queued[i] = 0; paintTile(i); } }
 
-/* Зургуудыг үсгээр зурсан: нэг үсэг = нэг пиксел */
-const PAL = { k: '#2b2422', w: '#fbf8ee', W: '#e2ddcd', g: '#b9b3a4', r: '#cf3b2a', R: '#9c2a1d', b: '#7a4a28', B: '#54321b', t: '#c98a4f', T: '#a66c38', o: '#e9a32b', s: '#e8b98c', n: '#6d7076', N: '#4c4f55', y: '#f4d35e', l: '#2459b8', e: '#d8d5cc' };
-function sprite(rows, map) { const c = document.createElement('canvas'); c.width = Math.max(...rows.map(r => r.length)); c.height = rows.length; const q = c.getContext('2d');
-  rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.' && ch !== ' ') { q.fillStyle = map && map[ch] || PAL[ch]; q.fillRect(x, y, 1, 1); } })); return c; }
+/* --- Дүрс зурах хэрэгсэл: дүрс бүр энд кодоор зурагдана, гаднын PNG файл ашиглаагүй --- */
+const OUT = '#3b2419';
+function art(w, h, f, out = OUT) { const c = document.createElement('canvas'); c.width = w + 2; c.height = h + 2; const q = c.getContext('2d', { willReadFrequently: true }); q.translate(1, 1);
+  const R = (k, x, y, a, b) => { q.fillStyle = k; q.fillRect(x, y, a, b); }, E = (k, x, y, a, b = a) => { q.fillStyle = k; q.beginPath(); q.ellipse(x, y, a, b, 0, 0, 7); q.fill(); }, P = (k, ...p) => { q.fillStyle = k; q.beginPath(); for (let i = 0; i < p.length; i += 2) q.lineTo(p[i], p[i + 1]); q.fill(); };
+  f(R, E, P, q); const D = q.getImageData(0, 0, w + 2, h + 2), a = D.data, ww = w + 2, solid = new Uint8Array(ww * (h + 2)); for (let i = 0; i < solid.length; i++) { solid[i] = a[i * 4 + 3] > 110 ? 1 : 0; a[i * 4 + 3] = solid[i] * 255; }
+  if (out) { const k = hex(out); for (let i = 0; i < solid.length; i++) if (!solid[i]) { const x = i % ww; if (x && solid[i - 1] || x < ww - 1 && solid[i + 1] || solid[i - ww] || solid[i + ww]) { a[i * 4] = k[0]; a[i * 4 + 1] = k[1]; a[i * 4 + 2] = k[2]; a[i * 4 + 3] = 255; } } }
+  q.setTransform(1, 0, 0, 1, 0, 0); q.putImageData(D, 0, 0); return c; }
 const flip = c => { const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const q = o.getContext('2d'); q.scale(-1, 1); q.drawImage(c, -c.width, 0); return o; };
-const pair = (a, b, m) => [1, -1].map(d => [a, b].map(r => d > 0 ? sprite(r, m) : flip(sprite(r, m))));
-const sheepB = ['.wwwww.kk', 'wwwwwwwkk', 'wwwwwwWk.', 'WwwwwWW..'], horseB = ['........b.B.', '.......BbbbB', '......Bbb.bb', 'Bbbbbbbbb...', 'Bbbbbbbbb...', 'B.bbbbbbb...'],
-  deerB = ['.......g.g', '.......ggg', '.......tt.', '.......ttt', 'wttttttt..', '.tTttTtt..', '.ttttttt..'], wolfB = ['.......n.n.', '.......nnn.', 'n.nnnnnnnnN', '.nnnnnnnn..', '..nnnnnen..'];
-const SPR = {
-  s: [null, { w: '#efe6d2' }, { w: '#8a6a4e', W: '#6f533b' }].map(m => pair([...sheepB, '.k...k...'], [...sheepB, '..k.k....'], m)),
-  r: [null, { b: '#b5722f', B: '#3a2416' }, { b: '#d9d2c4', B: '#8f877a' }].map(m => pair([...horseB, '.b.b..b.b...', '.b.b..b.b...'], [...horseB, '..bb..bb....', '.b..bb..b...'], m)),
-  d: [0, 1, 2].map(() => pair([...deerB, '.t.t..t.t.', '.t.t..t.t.'], [...deerB, '..tt..tt..', '.t..tt..t.'])),
-  w: [0, 1, 2].map(() => pair([...wolfB, '..n.n..n.n.', '..n.n..n.n.'], [...wolfB, '...nn..nn..', '..n..nn..n.'])),
-  h: COLORS.map(c => pair(['.rr.', '.rr.', '.ss.', 'lloo', 'llll', 'oooo', 'llll', '.ll.', '.k.k'].map(r => r.replace('lloo', 'llll')), ['.rr.', '.rr.', '.ss.', 'llll', 'llll', 'oooo', 'llll', '.ll.', '.kk.'], { l: c })),
-  f: COLORS.map(c => pair(['kkkk', 'kssk', 'kssk', 'llll', 'oooo', 'llll', 'llll', 'llll', '.k.k'], ['kkkk', 'kssk', 'kssk', 'llll', 'oooo', 'llll', 'llll', 'llll', '.kk.'], { l: c })),
-  old: COLORS.map(c => pair(['.ww.', 'wssw', '.ww.', 'llll', 'llll', 'oooo', 'llll', '.ll.', 'k..k'], ['.ww.', 'wssw', '.ww.', 'llll', 'llll', 'oooo', 'llll', '.ll.', '.kk.'], { l: c })),
-  kid: COLORS.map(c => pair(['.kk.', '.ss.', 'llll', '.oo.', '.ll.', '.k.k'], ['.kk.', '.ss.', 'llll', '.oo.', '.ll.', '.kk.'], { l: c }))
-};
-const GER = sprite(['.......rr.......', '......kkkk......', '....wwwwwwww....', '..wwwwwwwwwwww..', '.wwwwwwwwwwwwWW.', 'llwwllwwllwwllWl', 'wwwwwwwwwwwwwwWW', 'wwwwwwroorwwwwWW', 'eeeeeerrrreeeeee', 'wwwwwwroorwwwwWW', 'wwwwwwrrrrwwwwWW', '.wwwwwrrrrwwwWW.']);
-const HOUSE = sprite(['............NN..', '...rrrrrrrrrNN..', '..rrrrrrrrrrrr..', '.rRrRrRrRrRrRrR.', 'rrrrrrrrrrrrrrrr', 'RRRRRRRRRRRRRRRR', '.tttttttttttttt.', '.tyytttBBttyytt.', '.tyytttBBttyytt.', '.TTTTTTBBTTTTTT.', '.ttttttBBtttttt.', '.TTTTTTBBTTTTTT.']);
-const TOWER = sprite(['......oo......', '......kk......', '....rrrrrr....', '.rrrrrrrrrrrr.', 'R.RRRRRRRRRR.R', '...wwwwwwww...', '...wyywwyyw...', '...wyywwyyw...', '...wwwwwwww...', '.rrrrrrrrrrrr.', 'rrrrrrrrrrrrrr', 'R.RRRRRRRRRR.R', '..wwwwwwwwww..', '..wyywyywyyw..', '..wyywyywyyw..', '..wwwwwwwwww..', '..wwwwBBwwww..', '..eeeeBBeeee..', '..eeeeBBeeee..']);
-const FIRE = ['.o..', '.oo.', 'oyyo', 'BbbB'], FIRES = [sprite(FIRE), sprite(['..o.', '.oy.', 'oyyo', 'BbbB'])];
-function treeSprite(a, b, kind) { const c = document.createElement('canvas'); c.width = 12; c.height = 17; const q = c.getContext('2d'), R = (f, x, y, w, h) => { q.fillStyle = f; q.fillRect(x, y, w, h); };
-  R(kind === 2 ? '#e9e4d6' : '#5b3a22', 5, 12, 2, 5); if (kind === 2) R('#3a3430', 5, 14, 1, 1);
-  if (kind === 2) { R(b, 2, 3, 8, 8); R(b, 3, 2, 6, 11); R(b, 1, 5, 10, 5); R(a, 3, 3, 4, 4); R(a, 2, 5, 3, 3); }
-  else [[5, 0, 2, 2], [4, 2, 4, 2], [3, 4, 6, 2], [4, 6, 4, 1], [2, 7, 8, 2], [1, 9, 10, 2], [3, 11, 6, 1], [0, 12, 12, 2]].forEach(([x, y, w, h]) => { R(b, x, y, w, h); R(a, x, y, w / 2 | 0, h); });
-  return c; }
-const TREES = [ // хавар-зун, намар, өвөл
-  [treeSprite('#3f8a55', '#2d6b45', 0), treeSprite('#5c9c45', '#437a35', 1), treeSprite('#86b851', '#659a40', 2)],
-  [treeSprite('#3f8a55', '#2d6b45', 0), treeSprite('#f0b835', '#cf8a22', 1), treeSprite('#f2cf54', '#dc9f2f', 2)],
-  [treeSprite('#dfeeee', '#3d7259', 0), treeSprite('#e8f0ee', '#7c9a86', 1), treeSprite('#eef4f2', '#b9c9c6', 2)]];
-function peakSprite(h, w, snow, v) { const c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d'), mid = w / 2 + (v - 1) * 2 | 0;
-  for (let y = 0; y < h; y++) { const l = Math.round(mid - mid * (y / h) + hash(y * 7 + v) * 1.6 - .8), r = Math.round(mid + (w - mid) * (y / h) + hash(y * 5 + v * 3) * 1.6 - .8), m = mid + Math.round(Math.sin(y * .8 + v) * 1.3);
-    for (let x = Math.max(0, l); x < Math.min(w, r); x++) { const s = y < h * snow + hash(x * 3 + v) * 3, lit = x < m; q.fillStyle = s ? (lit ? '#ffffff' : '#c4d6e2') : lit ? (hash(x * 31 + y * 17) > .8 ? '#b5b1a6' : '#a5a197') : (hash(x * 13 + y * 7) > .8 ? '#6b6a6e' : '#77757a'); q.fillRect(x, y, 1, 1); } }
-  return c; }
-const PEAKS = [0, 1, 2].map(v => [peakSprite(14, 18, 0, v), peakSprite(23, 22, .36, v)]);
+const snowy = (c, n = 3) => { const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const q = o.getContext('2d'); q.drawImage(c, 0, 0); const a = q.getImageData(0, 0, c.width, c.height).data; for (let x = 1; x < c.width - 1; x++) { let run = 0; for (let y = 0; y < c.height * .72; y++) { const s = a[(y * c.width + x) * 4 + 3]; if (s && !run) { const d = n + hash(x * 3 + c.width) * 2 | 0; q.fillStyle = '#f7f8f4'; q.fillRect(x, y + 1, 1, d); q.fillStyle = '#cddbe0'; q.fillRect(x, y + d + 1, 1, 1); run = 1; } } } return o; };
+const shade = (h, k) => '#' + hex(h).map(v => clamp(Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)), 0, 255).toString(16).padStart(2, '0')).join('');
+const PAL = { k: '#2b2422', w: '#fffaf0', r: '#d8452f', b: '#7a4a28', B: '#54321b', o: '#f0a832', y: '#f8dc6a', n: '#8a8578', g: '#bdb4a2' };
+function sprite(rows, map) { return art(Math.max(...rows.map(r => r.length)), rows.length, R => rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.') R(map && map[ch] || PAL[ch], x, y, 1, 1); }))); }
+const TUFT = ['#5f8a3b', '#b08f43', '#c9cfc0'].map(k => art(6, 5, (R) => { R(k, 0, 2, 1, 3); R(k, 2, 0, 1, 5); R(k, 4, 1, 1, 4); R(shade(k, .25), 3, 2, 1, 3); }, ''));
+const FLOWER = ['#f3d14b', '#f5efe0', '#d9688c', '#8c7bd0'].map(k => art(5, 6, R => { R('#5f8a3b', 2, 3, 1, 3); R(k, 1, 1, 3, 1); R(k, 2, 0, 1, 3); R('#e09a2c', 2, 1, 1, 1); }, ''));
+const PEBBLE = art(9, 5, (R, E) => { E('#9c9284', 4, 3, 4, 2.4); E('#c0b6a5', 3, 2, 2, 1); }, '#6f665a');
+
+/* --- Хүн: 3 чиглэл (урагш, ард, хажуу), 3 алхаа; нас, хүйсээр ялгаатай --- */
+const pCache = new Map();
+function personSprite(kind, col, dir, fr) {           // kind: m f om of b g ; dir: 0 урагш, 1 ард, 2 баруун, 3 зүүн
+  const key = kind + col + dir + fr; let s = pCache.get(key); if (s) return s; if (dir === 3) { s = flip(personSprite(kind, col, 2, fr)); pCache.set(key, s); return s; }
+  const kid = kind === 'b' || kind === 'g', old = kind[0] === 'o', fem = kind === 'f' || kind === 'of' || kind === 'g', c = COLORS[col], dk = shade(c, -.28), lt = shade(c, .22), skin = '#efbd8f', hair = old ? '#e9e4d8' : '#33211c', w = kid ? 12 : 16, h = kid ? 19 : 27, m = w / 2, side = dir === 2, sash = ['#f2c14e', '#f2c14e', '#f2c14e', '#b2372a', '#f2c14e', '#f2c14e', '#e8dcc0', '#f2c14e'][col];
+  const hd = kid ? 4 : 4.6, hy = kid ? 6 : 8, top = hy + (kid ? 3 : 4), hem = h - (kid ? 3 : 4) + (fem && !kid ? 1 : 0), st = fr === 1 ? 1 : fr === 2 ? -1 : 0;
+  s = art(w, h, (R, E, P) => {
+    const by = h - 3, bt = '#5a3524'; if (side) { R(bt, m - 2 - st * 2.5, by, 4, 3); R(shade(bt, -.2), m - 2 + st * 2.5, by, 4, st ? 2 : 3); } else { R(bt, m - 4, by - (st > 0 ? 1 : 0), 3, 3); R(bt, m + 1, by - (st < 0 ? 1 : 0), 3, 3); }
+    const b = kid ? 3 : side ? 3.4 : 4.4, f = kid ? 4.5 : fem ? 6.4 : side ? 5 : 5.8; P(c, m - b, top, m + b, top, m + f, hem, m - f, hem); P(dk, m + b * .35, top, m + b, top, m + f, hem, m + f * .35, hem); R(lt, m - f + .5, hem - 2, f * 2 - 1, 1); R(sash, m - b - .6, top + (kid ? 4 : 6), b * 2 + 1.6, kid ? 1.5 : 2);
+    if (dir === 0) { R(sash, m - 1, top, 1, kid ? 4 : 6); R(sash, m, top + 2, b - .5, 1); } // энгэр
+    if (side) { R(dk, m - 1 + st * 1.5, top + 2, 3, kid ? 4 : 7); R(skin, m - .5 + st * 2, top + (kid ? 5 : 8), 2, 2); } else { R(dk, m - b - 1.6, top + 1 + (st > 0 ? 1 : 0), 2, kid ? 4 : 7); R(dk, m + b - .4, top + 1 + (st < 0 ? 1 : 0), 2, kid ? 4 : 7); R(skin, m - b - 1.6, top + (kid ? 5 : 8), 2, 1.5); R(skin, m + b - .4, top + (kid ? 5 : 8), 2, 1.5); }
+    E(dir === 1 ? hair : skin, m, hy, hd, hd); if (dir === 0) { R('#33211c', m - 2.6, hy, 1.2, 2); R('#33211c', m + 1.5, hy, 1.2, 2); R('#dd8f6d', m - 4, hy + 2, 2, 1); R('#dd8f6d', m + 2, hy + 2, 2, 1); } if (side) { R('#33211c', m + 2, hy, 1.2, 2); R(hair, m - 4.6, hy - 2, 3, 5); }
+    if (old && !fem) { if (dir !== 1) P('#f3eee2', m - 2 + (side ? 1.5 : 0), hy + 2.5, m + 3 + (side ? 1.5 : 0), hy + 2.5, m + .5 + (side ? 2 : 0), hy + 7); }
+    if (fem) { const hk = old ? '#f3eee2' : hair; E(hk, m, hy - 2.4, hd + .2, 2.8); if (dir !== 1) { R(hk, m - hd, hy - 2, 1.6, side ? 9 : 8); if (!side) R(hk, m + hd - 1.6, hy - 2, 1.6, 8); } else R(hk, m - 1.5, hy, 3, kid ? 8 : 12); R(old ? '#7aa5b8' : '#e2574c', m - hd, hy - 4, hd * 2, 1.6); R('#f2c14e', m - .6, hy - 4.6, 1.6, 1.6); }
+    else if (kid) E(hair, m, hy - 2.2, hd, 2.6); else { R(old ? '#8a8378' : '#6b4128', m - hd - .8, hy - 3.6, hd * 2 + 1.6, 2.4); P(old ? '#b9b0a0' : shade(c, -.1), m - hd + .4, hy - 3.6, m + hd - .4, hy - 3.6, m + .8, hy - 7.6, m - .8, hy - 7.6); R('#e2574c', m - .7, hy - 8, 1.6, 1.6); }
+  }); pCache.set(key, s); return s;
+}
+/* --- Амьтан: 0 зогсоо, 1-2 алхаа, 3 идээшлэх. Хонь бөөрөнхий ноостой, адуу өндөр хүзүүтэй, дэл сүүлтэй --- */
+const legs = (R, k, x, y, h, fr, gap) => { const a = fr === 1 ? 1.5 : fr === 2 ? -1.5 : 0; R(shade(k, -.25), x[0] + 2 - a, y, 2, h - .5); R(shade(k, -.25), x[1] + 2 + a, y, 2, h - .5); R(k, x[0] + a, y, 2, h); R(k, x[1] - a, y, 2, h); };
+const sheepA = (w, f, fr) => art(26, 20, (R, E) => { legs(R, '#4a3a34', [6, 15], 13, 6, fr); E(shade(w, -.16), 11.5, 10, 9.5, 6.4); for (const [x, y, r] of [[5, 8, 4], [10, 6, 4.6], [15, 7, 4.4], [18, 10, 3.6], [4, 11, 3.4], [11, 10, 5.4]]) E(w, x, y, r); E(shade(w, .3), 9, 5, 3, 1.6); const y = fr === 3 ? 8 : 0; E(f, 21.5, 7 + y, 3, 3.6); R(f, 22, 7 + y, 3.4, 3); E(w, 20.6, 4.4 + y, 2.4, 1.8); R(shade(f, -.2), 18.4, 6 + y, 2, 1.6); R('#fff', 22, 6 + y, 1, 1); });
+const horseA = (c, mn, fr) => art(40, 34, (R, E, P) => { legs(R, c, [9, 24], 20, 13, fr); R('#2d1d17', 9 + (fr === 1 ? 1.5 : fr === 2 ? -1.5 : 0), 31, 2.4, 2); R('#2d1d17', 24 - (fr === 1 ? 1.5 : fr === 2 ? -1.5 : 0), 31, 2.4, 2); P(mn, 7, 13, 3, 17, 1, 27, 4, 28, 8, 18); E(c, 17.5, 17, 11, 6); E(c, 25, 16, 5.4, 5.6); E(shade(c, .16), 16, 14, 7, 2.2); E(shade(c, -.16), 17, 21.4, 8, 1.6);
+  if (fr === 3) { P(c, 24, 12, 30, 14, 36, 25, 32, 27, 25, 20); E(c, 35, 27, 3.2, 3.2); P(shade(c, -.2), 34, 26, 38.4, 29, 36, 31, 32, 29); P(mn, 24, 10.5, 28, 11.5, 34, 22, 32, 23, 25, 15); } else { P(c, 22, 14, 29, 18, 34, 7, 29, 4); E(c, 32, 6, 3.6, 3.2); P(shade(c, -.14), 33, 4, 39, 8.6, 37.4, 11, 32, 9); P(mn, 20, 13, 25, 14, 30, 3, 28, 1.4); R(c, 30, .6, 1.8, 3.4); R('#1d120e', 33, 5, 1.4, 1.4); } });
+const deerA = fr => art(34, 36, (R, E, P) => { const c = '#c17c43', k = '#8f5a2f'; legs(R, '#a3653a', [9, 20], 24, 11, fr); E(c, 15.5, 21, 9, 5); E('#f3e6cf', 7, 20, 2.2, 2.6); E('#ecd2a8', 15, 25, 6, 1.4); for (const [x, y] of [[11, 18], [15, 17.5], [19, 19], [13, 21]]) R('#f3dcb4', x, y, 1.4, 1.4);
+  if (fr === 3) { P(c, 20, 17, 25, 20, 31, 29, 28, 30, 21, 24); E(c, 30, 30, 2.8, 2.2); R(k, 27, 22, 1, 5); R(k, 30, 22, 1, 5); } else { P(c, 20, 18, 25, 22, 29, 11, 25, 10); E(c, 28, 11, 3, 2.6); R(c, 29, 11, 4.4, 2.2); R('#2b1a12', 32, 11, 1.4, 1.4); R('#2b1a12', 28.4, 10, 1.2, 1.2); for (const x of [24, 28]) { R(k, x, 2, 1.4, 7); R(k, x - 3, 2, 1.2, 4); R(k, x - 3, 5, 4, 1.2); R(k, x + 2, 0, 1.2, 4); R(k, x + 1, 3.6, 2, 1.2); } } });
+const wolfA = fr => art(34, 22, (R, E, P) => { const c = '#7f8288'; legs(R, '#6a6d74', [9, 20], 13, 8, fr); P('#6a6d74', 8, 9, 1, 12, 0, 16, 4, 16, 9, 13); E(c, 15, 11, 8.5, 4.4); E('#a9aaa8', 15, 13.6, 6.5, 1.6); P(c, 20, 7, 24, 14, 29, 9, 26, 3); E(c, 27, 7, 3.6, 3.4); P('#5d6066', 24, 5, 25, 0, 27.4, 3.6); P('#5d6066', 27, 4, 29, 0, 30, 4.4); P('#c9c7c0', 28, 7, 33.6, 8.6, 32, 10.6, 28, 10.4); R('#f3c63f', 28, 6, 1.6, 1.4); R('#22191a', 32.6, 8, 1.4, 1.4); });
+const both = f => { const r = [0, 1, 2, 3].map(f); return [r, r.map(flip)]; };
+const SPR = { s: [['#f7efe0', '#3a2b28'], ['#efe2c8', '#6a4630'], ['#9a7455', '#3a2b28']].map(([a, b]) => both(f => sheepA(a, b, f))), r: [['#8a4f2b', '#2e1d16'], ['#c98a45', '#f0dfb8'], ['#dcd3c2', '#8b8175']].map(([a, b]) => both(f => horseA(a, b, f))), d: [0, 1, 2].map(() => null), w: [0, 1, 2].map(() => null) };
+{ const d = both(deerA), w = both(f => wolfA(f === 3 ? 0 : f)); SPR.d = [d, d, d]; SPR.w = [w, w, w]; }
+
+/* --- Барилга --- */
+const gerA = door => art(50, 38, (R, E, P, q) => { const w = '#f8efdc', s = '#ddcdb0', r = '#c9b892'; P(w, 3, 20, 8, 14, 20, 7, 30, 7, 42, 14, 47, 20, 47, 34, 43, 36.5, 7, 36.5, 3, 34); P(s, 34, 8.6, 42, 14, 47, 20, 47, 34, 43, 36.5, 35, 36.5); P('#fffaf0', 9, 15, 20, 8, 25, 7.4, 14, 17); E('#6b4a35', 25, 7, 6, 2.6); E('#c65a35', 25, 6, 4, 1.6); R('#55463d', 26, 0, 2.6, 6);
+  R(r, 3, 21, 44, 1.6); R(door, 3, 23.4, 44, 2.6); for (let x = 4; x < 46; x += 6) { R('#f5d27a', x, 24.2, 2.4, 1); } R(r, 3, 31, 44, 1.2); q.strokeStyle = '#cdbb95'; q.lineWidth = 1; for (const x of [10, 16, 34, 40]) { q.beginPath(); q.moveTo(25 + (x - 25) * .35, 8); q.lineTo(x, 21); q.stroke(); } R('#7a3b1f', 19, 20, 12, 16.5); R('#d9552f', 20.4, 21.4, 9.2, 15); R('#f2b03c', 22, 23, 2.4, 5); R('#f2b03c', 25.8, 23, 2.4, 5); R('#f2b03c', 22, 30, 6.2, 1.4); });
+const GERS = ['#2f6db0', '#b8402e', '#2c8a72', '#8d5a2b'].map(gerA);
+const houseA = (rf, v) => art(48, 46, (R, E, P) => { R('#7c7066', 35, 2, 6, 14); R('#9c8f82', 35, 2, 6, 2); const lg = '#c08850'; R(lg, 6, 22, 36, 22); for (let y = 24; y < 44; y += 4) { R('#9a6535', 6, y + 1, 36, 1.2); R('#d9a468', 6, y - 1.6, 36, 1); } R('#8a5730', 4, 22, 3, 22); R('#8a5730', 41, 22, 3, 22); R('#8b8176', 5, 43, 38, 3); P(rf, 24, 3, 47, 22, 44, 25, 4, 25, 1, 22); P(shade(rf, .18), 24, 3, 1, 22, 4, 25, 24, 8); for (let y = 10; y < 24; y += 4) R(shade(rf, -.2), 24 - (y - 3) * 1.16, y, (y - 3) * 2.3, 1); R(shade(rf, -.35), 4, 24, 40, 1.4);
+  const dx = v ? 9 : 27; R('#5d3520', dx, 29, 10, 15); R('#8a4e2a', dx + 1.4, 30.4, 7.2, 13.6); R('#f2c14e', dx + 6.4, 37, 1.4, 1.4); for (const x of v ? [23, 33] : [9, 18]) { R('#5d3520', x, 29, 7.4, 8.4); R('#ffd77d', x + 1.2, 30.2, 5, 6); R('#5d3520', x + 3.2, 30, 1, 6.4); } });
+const HOUSES = [['#b4472e', 0], ['#3f7f86', 1], ['#a8652c', 1], ['#7d4b6a', 0]].map(a => houseA(...a));
+const HALL = art(64, 70, (R, E, P) => { const tier = (y, w, c) => { P(c, 32 - w, y, 32 - w - 4, y - 3, 32 - w + 6, y - 9, 32 + w - 6, y - 9, 32 + w + 4, y - 3, 32 + w, y); R('#f2c14e', 32 - w, y, w * 2, 1.6); R(shade(c, .2), 32 - w + 7, y - 9, w * 2 - 14, 1.6); }; R('#a89c8c', 4, 63, 56, 7); R('#c7bba8', 4, 63, 56, 2); R('#f3e4c4', 10, 42, 44, 22); for (const x of [10, 20, 40, 50]) R('#b23b28', x, 42, 4, 22); R('#5d2c1c', 27, 48, 10, 16); R('#d9552f', 28.4, 49.4, 7.2, 14.6); R('#f2c14e', 31.4, 49.4, 1.2, 14.6); for (const x of [15, 45]) { R('#5d3520', x - .6, 49, 4.6, 7); R('#ffd77d', x, 50, 3.4, 5); } tier(42, 28, '#2f7a74'); R('#f3e4c4', 18, 22, 28, 12); for (const x of [18, 28, 33, 43]) R('#b23b28', x, 22, 3, 12); R('#ffd77d', 22, 25, 5, 6); R('#ffd77d', 37, 25, 5, 6); tier(23, 19, '#2f7a74'); R('#f2c14e', 30.6, 6, 3, 8); E('#f7d978', 32, 5, 3, 3); });
+const STORE = art(46, 40, (R, E, P) => { R('#a8733f', 5, 17, 36, 21); for (let x = 5; x < 41; x += 5) R('#865629', x, 17, 1.2, 21); P('#d8b45e', 23, 2, 45, 17, 42, 20, 4, 20, 1, 17); for (let y = 6; y < 19; y += 4) R('#b9923f', 23 - (y - 2) * 1.4, y, (y - 2) * 2.8, 1); R('#5d3520', 15, 23, 16, 15); R('#7b4a28', 16.4, 24.4, 6, 13.6); R('#7b4a28', 23.8, 24.4, 6, 13.6); E('#dcc48a', 38, 35, 4, 3.6); R('#8a6a38', 37, 31, 2, 1.6); });
+const TENT = art(30, 23, (R, E, P) => { P('#d9c79c', 15, 1, 29, 22, 1, 22); P('#bfa876', 15, 1, 29, 22, 18, 22); P('#4b3526', 15, 8, 19, 22, 11, 22); R('#6b4a30', 14, 0, 1.6, 4); });
+const FENCE = art(13, 11, R => { R('#8f6237', 1, 1, 2.4, 10); R('#8f6237', 10, 1, 2.4, 10); R('#b98a52', 0, 3, 13, 2); R('#b98a52', 0, 7, 13, 2); });
+const FIRES = [0, 1, 2].map(n => art(12, 14, (R, E, P) => { P('#e8622c', 2, 10, 6 + n - 1, 0 + n, 10, 10); P('#f9b53a', 3.6, 10, 6 - n + 1, 4, 8.4, 10); P('#fff0a8', 5, 10, 6, 7, 7, 10); R('#6b4128', 1, 10, 10, 2); R('#9c8f82', 0, 12, 12, 1.6); }));
+const RUIN = art(44, 18, (R, E, P) => { E('#b49a6c', 22, 12, 20, 5); for (const [x, y, w, h] of [[6, 6, 7, 8], [15, 9, 6, 5], [28, 4, 5, 10], [34, 9, 7, 5]]) { R('#9c9284', x, y, w, h); R('#beb4a3', x, y, w, 2); } R('#6b4a30', 20, 3, 14, 2); });
+const win = o => Array.isArray(o) ? o.map(c => snowy(c, 4)) : snowy(o, 4), WIN = { GERS: win(GERS), HOUSES: win(HOUSES), HALL: win(HALL), STORE: win(STORE), TENT: win(TENT) }, SUM = { GERS, HOUSES, HALL, STORE, TENT };
+
+/* --- Мод: 4 төрөл x 3 хэлбэр x 2 өнгө, улирал бүрд өөр --- */
+const jag = (P, R, c, cx, top, bot, wid, n, sd) => { const dk = shade(c, -.3), lt = shade(c, .2); for (let k = 0; k < n; k++) { const a = top + (bot - top) * k / n * .92, b = top + (bot - top) * (k + 1.35) / (n + .35), w = wid * (.35 + .65 * (k + 1) / n) * (.9 + hash(sd + k) * .25), o = (hash(sd * 3 + k) - .5) * 2; P(dk, cx + o * .5, a, cx + w + o, b, cx - w + o, b); P(c, cx + o * .5, a, cx + w * .45 + o, b - 1, cx - w + o, b - 1); P(lt, cx - .5 + o * .5, a + 2, cx - w * .2 + o, b - 2.4, cx - w * .75 + o, b - 2); } };
+const blob = (E, c, pts) => { for (const [x, y, r] of pts) E(shade(c, -.28), x + .8, y + 1.4, r); for (const [x, y, r] of pts) E(c, x, y, r * .92); for (const [x, y, r] of pts) E(shade(c, .22), x - r * .3, y - r * .35, r * .45, r * .36); };
+const treeA = { pine: (c, v) => art(30 - v * 2, 52 - v * 5, (R, E, P) => { const h = 52 - v * 5, m = 15 - v; R('#5f3d26', m - 2, h - 10, 4, 10); R('#82573a', m - 2, h - 10, 1.4, 10); jag(P, R, c, m, 0, h - 6, 13 - v, 5 - (v > 1 ? 1 : 0), v * 17 + 3); }), larch: (c, v) => art(24, 50 - v * 6, (R, E, P) => { const h = 50 - v * 6; R('#7a4c2e', 10.6, h - 14, 3, 14); jag(P, R, c, 12, 0, h - 9, 9 - v * .6, 6 - v, v * 29 + 8); }),
+  birch: (c, v) => art(30, 42 - v * 4, (R, E) => { const h = 42 - v * 4; R('#f1ece0', 13, h - 20, 3.6, 20); R('#cfc7b8', 15.4, h - 20, 1.2, 20); for (let y = h - 16; y < h - 2; y += 4) R('#4a3f39', 13 + (y % 3), y, 1.8, 1.2); blob(E, c, v === 0 ? [[15, 9, 8.4], [8.6, 16, 6.6], [21.4, 16, 7], [15, 20, 7]] : v === 1 ? [[13, 9, 7.4], [19, 13, 7.6], [10, 17, 6.6]] : [[15, 8, 7], [10, 14, 6.4], [20, 15, 6]]); }),
+  bush: (c, v) => art(22, 15, (R, E) => { blob(E, c, v === 0 ? [[7, 9, 5.4], [14, 8, 6], [11, 10, 5]] : v === 1 ? [[6, 10, 4.6], [12, 7, 5.4], [17, 10, 4]] : [[11, 9, 5.6], [6, 11, 3.6]]); if (v === 0) for (const [x, y] of [[6, 8], [13, 6], [16, 10]]) R('#d8452f', x, y, 1.6, 1.6); }) };
+const TREE = {}; { const col = { pine: [['#3e7a4c', '#2f6a4a'], ['#3e7a4c', '#356a44'], ['#4a7c5c', '#3b6b55']], larch: [['#7ca545', '#6a9a48'], ['#eeb03a', '#df9030'], ['#a98a62', '#97795a']], birch: [['#9bbb4c', '#86ad49'], ['#f3c64a', '#eaa83a'], ['#b7a488', '#a8957c']], bush: [['#7f9f45', '#94a84a'], ['#d08a3c', '#c2643a'], ['#a08c6c', '#8f7d62']] };
+  for (const k in col) TREE[k] = col[k].map((cs, s) => cs.flatMap(c => [0, 1, 2].flatMap(v => { const a = treeA[k](c, v), b = s === 2 ? snowy(a, k === 'pine' ? 4 : 3) : a; return [b, flip(b)]; }))); }
+const REED = art(14, 18, (R, E) => { for (const [x, h] of [[1, 12], [4, 16], [7, 13], [10, 17], [12, 10]]) { R('#7f9447', x, 18 - h, 1.2, h); } E('#8a5a30', 4.6, 3, 1.4, 2.6); E('#8a5a30', 10.6, 2.8, 1.4, 2.6); }, ''), ROCK = [art(16, 11, (R, E, P) => { P('#938a7d', 1, 11, 3, 4, 8, 1, 14, 5, 15, 11); P('#bab09f', 3, 4, 8, 1, 9, 6, 4, 8); }), art(22, 15, (R, E, P) => { P('#8b8277', 1, 15, 3, 6, 9, 1, 16, 3, 21, 10, 21, 15); P('#b4aa9a', 3, 6, 9, 1, 12, 7, 6, 11); })];
+/* --- Уул: 3 хэмжээ, тус бүр 3 хэлбэр --- */
+const peakA = (w, h, snow, v) => art(w, h, (R, E, P, q) => { const m = w * (.42 + v * .08), j = k => (hash(v * 50 + k) - .5) * w * .07; P('#a2988a', m, 0, w * .72 + j(1), h * .36, w * .84, h * .62 + j(2), w, h * .87, w * .8, h * .97, w * .55, h, w * .3, h * .95, w * .12, h * .99, 0, h * .88, w * .13, h * .66 + j(3), w * .27 + j(4), h * .34); P('#7d756f', m, 0, w * .72 + j(1), h * .36, w * .84, h * .62 + j(2), w, h * .87, w * .8, h * .97, w * .55, h, m + w * .1, h * .62, m - w * .02, h * .34); P('#beb3a1', m, 0, m - w * .04, h * .34, m - w * .16, h * .6, w * .27 + j(4), h * .34); for (let k = 0; k < 5; k++) { const y = h * (.45 + k * .11), x = w * (.2 + hash(v * 9 + k) * .55); P(k & 1 ? '#6a635f' : '#8f867a', x, y, x + w * .1, y + h * .09, x - w * .03, y + h * .07); }
+  if (snow) { const s = h * snow; P('#fbfaf4', m, 0, m + w * .3 * snow * 1.5, s, m + w * .06, s * .78, m, s * 1.12, m - w * .08, s * .8, m - w * .26 * snow * 1.4, s * .96); P('#cfdbe0', m, 0, m + w * .3 * snow * 1.5, s, m + w * .07, s * .78, m + w * .01, s * .6); } }, '#57483f');
+const PEAKS = [0, 1, 2].map(v => [peakA(40, 30, 0, v), peakA(62, 54, .34, v), peakA(84, 78, .42, v)]), PEAKW = PEAKS.map(a => a.map(c => snowy(c, 5)));
+const topHash = new Uint8Array(N); for (let i = 0; i < N; i++) { const x = i % W, y = i / W | 0; let ok = 1; for (const [dx, dy] of D8) if (inside(x + dx, y + dy) && hash(i + dx + dy * W) > hash(i)) { ok = 0; break; } topHash[i] = ok; }
+
+/* Нүдэн дэх чимэглэл. Ойн зах сийрэг, намхан; дотор тал өтгөн, өндөр. Төрөл нь бөөгнөрлөөр солигдоно */
+const grove = makeNoise(771);
+function decorOf(i) {
+  if (decor[i]) return decor[i]; const x = i % W, y = i / W | 0, t = type[i], r = [], H1 = k => hash(i * 11 + k), add = (o) => r.push(o), cnt = (k, n) => { let c = 0; for (let b = -n; b <= n; b++) for (let a = -n; a <= n; a++) if (!inside(x + a, y + b) || type[(y + b) * W + x + a] === k) c++; return c; };
+  if (t === FOREST) { const e = cnt(FOREST, 2) / 25, n = e < .4 ? (H1(1) < .75 ? 1 : 0) : e < .72 ? 1 + (H1(1) < .4 ? 1 : 0) : 2 + (H1(1) < .45 ? 1 : 0), gv = grove(x / 6, y / 6);
+    for (let k = 0; k < n; k++) { const q = gv + (H1(k + 2) - .5) * .34, sp = q < .4 ? 'birch' : q < .6 ? 'larch' : 'pine'; add({ x: x * TS + (n > 1 ? (k + .5) / n * TS + (H1(k + 5) - .5) * 7 : 1 + H1(5) * 10), y: y * TS + 1 + H1(k + 9) * 11, sp, v: H1(k + 13) * 12 | 0, k: (.72 + H1(k + 17) * .42) * (.74 + e * .34) }); }
+    if (H1(30) < (e < .72 ? .55 : .16)) add({ x: x * TS + H1(31) * 12, y: y * TS + H1(32) * 11, sp: 'bush', v: H1(33) * 12 | 0, k: .8 + H1(34) * .4 }); }
+  else if (t === MOUNT) { const e = cnt(MOUNT, 2) / 25; if (topHash[i] || e > .9 && H1(1) > .83) { const s = e > .86 ? 2 : e > .5 ? 1 : 0; add({ x: x * TS + 3 + H1(2) * 6, y: y * TS + 12 + (s === 2 ? 3 : 0), pk: H1(3) * 3 | 0, s, k: .88 + H1(4) * .26, f: H1(5) > .5 }); } else if (H1(6) < .34) add(e > .5 ? { x: x * TS + H1(7) * 12, y: y * TS + 6 + H1(8) * 6, pk: H1(3) * 3 | 0, s: 0, k: .6 + H1(4) * .5, f: H1(5) > .5 } : { x: x * TS + H1(7) * 12, y: y * TS + 4 + H1(8) * 8, im: ROCK[H1(9) * 2 | 0], k: .9 }); }
+  else if (t !== WATER && t !== DRY) { let sh = 0; for (let k = 0; k < 4; k++) { const X = x + D8[k][0], Y = y + D8[k][1]; if (inside(X, Y) && type[Y * W + X] === WATER) sh = D8[k]; }
+    if (sh && H1(1) < .3 && t !== DESERT) for (let k = 0; k < 2; k++) add({ x: x * TS + 6 + sh[0] * 5 + (H1(k + 2) - .5) * 8, y: y * TS + 7 + sh[1] * 4 + H1(k + 4) * 4, im: REED, k: .8 + H1(k + 6) * .4 }); else if (t === DESERT && H1(1) < .035) add({ x: x * TS + 6, y: y * TS + 8, im: ROCK[H1(9) * 2 | 0], k: .9 }); else if (t === STEPPE && H1(1) < .03) add({ x: x * TS + 6, y: y * TS + 9, sp: 'bush', v: H1(33) * 12 | 0, k: .75 }); }
+  return decor[i] = r.sort((a, b) => a.y - b.y);
+}
 function cloudSprite() { const c = document.createElement('canvas'); c.width = 64; c.height = 28; const q = c.getContext('2d'); const b = (x, y, r, f) => { q.fillStyle = f; for (let j = -r; j <= r; j++) { const w = Math.round(Math.sqrt(r * r - j * j)); q.fillRect(x - w, y + j, w * 2, 1); } };
   [[14, 18, 8], [26, 12, 10], [40, 13, 11], [52, 19, 7]].forEach(a => b(a[0], a[1] + 2, a[2], '#7f9db4')); [[14, 17, 8], [26, 11, 10], [40, 12, 11], [52, 18, 7]].forEach(a => b(...a, '#eef5f8'));
   q.strokeStyle = '#7f9db4'; q.lineWidth = 1.5; [[26, 12, 5], [41, 13, 6], [14, 18, 4], [52, 19, 3]].forEach(([x, y, r]) => { q.beginPath(); for (let a = 0; a < 8; a += .3) q.lineTo(x + Math.cos(a) * r * (1 - a / 9), y + Math.sin(a) * r * (1 - a / 9)); q.stroke(); }); return c; }
 const CLOUD = cloudSprite();
-const RUIN = sprite(['....g.......', '..gg..n..g..', '.gnng...gng.', 'ggnnnggggnng']);
-const ICON = { drop: sprite(['..l..', '.lll.', 'lllll', 'lllll', '.lll.'], { l: '#3aa0d8' }), food: sprite(['.....', 'r.r.r', 'ooooo', 'ooooo', '.ooo.'], { r: '#ffffff' }), talk: sprite(['wwwwwww', 'wkwkwkw', 'wwwwwww', '.ww....', '.w.....']), heart: sprite(['r.r.', 'rrrr', 'rrrr', '.rr.'].map(x => x + (x === 'r.r.' ? 'r' : x === 'rrrr' ? 'r' : ''))), hurt: sprite(['..r..', '..r..', 'rrrrr', '..r..', '..r..']) };
-const labelY = t => Math.min(toScreen(0, t.y)[1] - (t.level > 2 ? 25 : 21) * cam.z, t.houses.length ? toScreen(0, Math.min(...t.houses.map(h => h / W | 0)))[1] - 3 * cam.z : 1e9) - 6;
+const ICON = { drop: sprite(['...l...', '..lll..', '.lllll.', 'lwlllll', 'lllllll', '.lllll.'], { l: '#4ab0e0', w: '#d9f1fb' }), food: sprite(['.r..r..', '..r..r.', 'ooooooo', 'ooooooo', '.ooooo.', '..ooo..'], { r: '#fffaf0', o: '#e09a3c' }), talk: sprite(['.wwwwwww.', 'wwwwwwwww', 'wkwwkwwkw', 'wwwwwwwww', '.wwwwwww.', '..ww.....', '..w......']), heart: sprite(['.rr.rr.', 'rwrrrrr', 'rrrrrrr', '.rrrrr.', '..rrr..', '...r...']), hurt: sprite(['..rr..', '..rr..', 'rrrrrr', 'rrrrrr', '..rr..', '..rr..']) };
+/* Суурингийн барилга: h = нүд. Төрөл, барьсан хүн, огноо нь t.bld-д хадгалагдана */
+const kindOfHouse = (t, h) => h === t.houses[0] && t.level >= 3 ? 'hall' : (t.bld[h] || {}).k === 'house' ? 'house' : 'ger';
+const tentSpots = t => { const r = [], n = Math.min(6, Math.ceil(t.homeless / 3)); for (let k = 0; k < 14 && r.length < n; k++) { const a = k * 2.4 + t.id, x = clamp(t.x + Math.cos(a) * (2.1 + k * .16), 0, W - 1), y = clamp(t.y + 1 + Math.sin(a) * (1.5 + k * .12), 0, H - 1), i = at(x, y); if (type[i] !== WATER && type[i] !== MOUNT && !plow[i] && !t.houses.includes(i) && !t.extra.some(e => e.i === i)) r.push([x, y]); } return r; };
+/* Талбай ба зам: барилга бүрээс төв рүү. Тосгоноос эхлэн төв зам чулуун болно */
+let yardSig = '';
+function yards(force) {
+  const sig = towns.map(t => t.id + ':' + t.home + ':' + t.level + ':' + t.houses.length + ':' + t.houses.at(-1) + ':' + t.extra.length).join('|'); if (sig === yardSig && !force) return; yardSig = sig; const old = yard.slice(); yard.fill(0);
+  for (const t of towns) { const c = t.home, cx = c % W, cy = c / W | 0, put = (x, y, v) => { if (inside(x, y)) { const i = y * W + x; if (type[i] !== WATER && type[i] !== MOUNT) yard[i] = Math.max(yard[i], v); } };
+    for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) put(cx + a, cy + b, a && b ? .45 : t.level >= 3 ? 1.6 : .85);
+    for (const h of [...t.houses, ...t.extra.map(e => e.i)]) { let x = h % W, y = (h / W | 0) + 1; put(x, y - 1, .6); for (let n = 0; n < 24 && (x !== cx || y !== cy); n++) { put(x, y, t.level >= 3 ? 1.6 : t.level >= 1 ? .8 : .5); if (y !== cy && (Math.abs(y - cy) >= Math.abs(x - cx) || hash(h + n) > .6)) y += Math.sign(cy - y); else x += Math.sign(cx - x); } } }
+  for (let i = 0; i < N; i++) if (yard[i] !== old[i]) { mark(i); if (i > W) mark(i - W); if (i < N - W) mark(i + W); if (i % W) mark(i - 1); if (i % W < W - 1) mark(i + 1); }
+}
+const labelY = t => Math.min(toScreen(0, t.y)[1] - (t.level > 2 ? 36 : 24) * cam.z, t.houses.length ? toScreen(0, Math.min(...t.houses.map(h => h / W | 0)))[1] - 11 * cam.z : 1e9) - 12;
 
 /* ============================================================
    10. ДЭЛГЭЦЭНД ГАРГАХ
    ============================================================ */
-const cam = { x: PW / 2, y: PH / 2, z: 2 }; let vw = 0, vh = 0, dpr = 1, hover = null, sel = null, alpha = 1;
-const minZ = () => Math.min(vw / PW, vh / PH) * .95, maxZ = 7;
+const cam = { x: PW / 2, y: PH / 2, z: 2 }; let vw = 0, vh = 0, dpr = 1, hover = null, sel = null, alpha = 1, camTo = null, ping = null;
+const minZ = () => Math.min(vw / PW, vh / PH) * .95, maxZ = 8;
+/* Хол харахад хүн, амьтныг дэлгэц дээр хэт жижиг болгохгүй: хамгийн багадаа 17 px орчим өндөр */
+const grow = h => clamp(17 / (h * cam.z), 1, 2.6);
 function resize() { dpr = Math.min(2, devicePixelRatio || 1); vw = innerWidth; vh = innerHeight; cv.width = vw * dpr; cv.height = vh * dpr; layout(); limit(); }
 function limit() { cam.z = clamp(cam.z, minZ(), maxZ); const mx = vw / cam.z * .4, my = vh / cam.z * .4; cam.x = clamp(cam.x, Math.min(mx, PW / 2), Math.max(PW - mx, PW / 2)); cam.y = clamp(cam.y, Math.min(my, PH / 2), Math.max(PH - my, PH / 2)); }
 const toWorld = (sx, sy) => [(cam.x + (sx - vw / 2) / cam.z) / TS, (cam.y + (sy - vh / 2) / cam.z) / TS];
 const toScreen = (x, y) => [(x * TS - cam.x) * cam.z + vw / 2, (y * TS - cam.y) * cam.z + vh / 2];
-function zoomAt(f, sx = vw / 2, sy = vh / 2) { const [a, b] = toWorld(sx, sy); cam.z = clamp(cam.z * f, minZ(), maxZ); cam.x = a * TS - (sx - vw / 2) / cam.z; cam.y = b * TS - (sy - vh / 2) / cam.z; limit(); }
+function zoomAt(f, sx = vw / 2, sy = vh / 2) { camTo = null; const [a, b] = toWorld(sx, sy); cam.z = clamp(cam.z * f, minZ(), maxZ); cam.x = a * TS - (sx - vw / 2) / cam.z; cam.y = b * TS - (sy - vh / 2) / cam.z; limit(); }
+/* Камерыг тухайн газар руу зөөлөн шилжүүлж, байрлалыг нь тэмдэглэнэ */
+function flyTo(x, y) { follow = false; camTo = { x: x * TS, y: y * TS + cardShift(), z: Math.max(cam.z, vw < 700 ? 2.6 : 3) }; ping = { x, y, t: performance.now() }; }
+
+const blit = (s, x, y, k = 1) => { const w = s.width / LS * k, h = s.height / LS * k; g.drawImage(s, x - w / 2, y - h, w, h); };
+const shadow = (x, y, a, b) => { g.fillStyle = '#3a241830'; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); };
+function road(l, a) { g.beginPath(); g.moveTo(a.x * TS, a.y * TS); const p = l.trail, X = i => i % W * TS + 6 + (hash(i) - .5) * 6, Y = i => (i / W | 0) * TS + 6 + (hash(i + 9) - .5) * 6; for (let n = 1; n < p.length - 1; n += 2) g.quadraticCurveTo(X(p[n]), Y(p[n]), (X(p[n]) + X(p[n + 1])) / 2, (Y(p[n]) + Y(p[n + 1])) / 2); const e = p[p.length - 1]; if (e != null) g.lineTo(e % W * TS + 6, (e / W | 0) * TS + 6); g.stroke(); }
+const TOOLART = { gather: ['#b9853f', '#8fae45'], fish: ['#8a5a30', '#d9e4e4'], farm: ['#8a5a30', '#a7a9a8'], herd: ['#9a6a3a', '#9a6a3a'], wood: ['#8a5a30', '#b9c2c6'], build: ['#8a5a30', '#8d8f90'] };
+const TOOLOF = { gather: 'gather', fish: 'fish', plow: 'farm', sow: 'farm', reap: 'farm', tame: 'herd', milk: 'herd', wood: 'wood', stone: 'build', build: 'build', raise: 'build', hunt: 'herd' };
+
+function drawPerson(e, fr) {
+  const X = (e.px + (e.x - e.px) * alpha) * TS, Y = (e.py + (e.y - e.py) * alpha) * TS, dx = e.x - e.px, dy = e.y - e.py, mv = (dx || dy) && !paused, kid = e.age < 14, kind = kid ? (e.sex === 'f' ? 'g' : 'b') : (e.age > 62 ? 'o' : '') + e.sex, work = !e.path && e.work > 0 && TOOLOF[e.g];
+  const dir = dx || dy ? Math.abs(dx) > Math.abs(dy) * .7 ? (dx < 0 ? 3 : 2) : dy < 0 ? 1 : 0 : work ? (e.f < 0 ? 3 : 2) : 0, ph = fr * 7 + e.id, f = mv ? [0, 1, 0, 2][ph & 3] : 0, s = personSprite(kind, e.c, dir, f), k = grow(14.5) * (kid ? .82 + e.age * .016 : 1), bob = mv && f ? .7 * k : 0, h = s.height / LS * k, hx = X + (dir === 3 ? -4.6 : 4.6) * k, wet = type[at(e.x, e.y)] === WATER;
+  shadow(X, Y - .4, 4.6 * k, 1.7 * k); if (wet) { const w = s.width / LS * k; g.drawImage(s, 0, 0, s.width, s.height * .62, X - w / 2, Y - h * .62, w, h * .62); } else blit(s, X, Y - bob, k);
+  if (work && !kid) { const a = (work === 'fish' ? -.5 : paused ? -.4 : Math.sin(fr * 6 + e.id) * .75 - .25) * (dir === 3 ? -1 : 1), c = TOOLART[work]; g.save(); g.translate(hx, Y - 5 * k); g.rotate(a); g.fillStyle = OUT; g.fillRect(-.9 * k, -9.4 * k, 1.8 * k, 10.6 * k); g.fillStyle = c[0]; g.fillRect(-.45 * k, -9 * k, .9 * k, 10 * k); g.fillStyle = OUT; g.fillRect(-1.2 * k, -10.4 * k, 4.6 * k, 3.4 * k); g.fillStyle = c[1]; g.fillRect(-.7 * k, -9.9 * k, 3.6 * k, 2.4 * k); g.restore(); }
+  if (e.mis || e.carry) { const c = { wood: '#a96b38', stone: '#b9b2a4', water: '#4aa9dc', food: '#b5c752' }[e.carry ? e.cargo : e.mis.got ? e.mis.want : e.mis.n ? e.mis.good : ''] || '#d9c79c', big = e.mis ? 1.35 : 1, bx = X + (dir === 2 ? -5 : dir === 3 ? 5 : 4.6) * k, by = Y - 8 * k - bob; g.fillStyle = OUT; g.fillRect(bx - 2.5 * k * big, by - 2.5 * k * big, 5 * k * big, 5.6 * k * big); g.fillStyle = c; g.fillRect(bx - 2 * k * big, by - 2 * k * big, 4 * k * big, 4.6 * k * big); g.fillStyle = '#ffffff55'; g.fillRect(bx - 2 * k * big, by - 2 * k * big, 4 * k * big, k);
+    if (e.mis) { const t = townById(e.t), q = Math.sin(fr * 4 + e.id) * .6; g.fillStyle = '#5a3a24'; g.fillRect(X - .5 * k, Y - h - 8 * k, k, 9 * k); if (t) { g.fillStyle = OUT; g.fillRect(X, Y - h - 8.5 * k, 8 * k, 5 * k); g.fillStyle = t.color; g.fillRect(X + .5 * k, Y - h - 8 * k + q * .4, 7 * k, 4 * k); } } }
+  const ic = e.joy > tick ? ICON.heart : e.thirst > 80 ? ICON.drop : e.hunger > 82 ? ICON.food : e.health < 35 && e.age < 60 ? ICON.hurt : e.g === 'chat' ? ICON.talk : null; if (ic) blit(ic, X, Y - h - 1 - (Math.sin(fr * 3 + e.id) > 0 ? 1 : 0), Math.max(1.1, 10 / (4.5 * cam.z)));
+}
+function drawAnimal(e, fr) {
+  const X = (e.px + (e.x - e.px) * alpha) * TS, Y = (e.py + (e.y - e.py) * alpha) * TS, mv = (e.x !== e.px || e.y !== e.py) && !paused, d = e.f < 0 ? 1 : 0, f = mv ? 1 + ((fr * (e.k === 's' ? 5 : 6) + e.tx) & 1) : e.k !== 'w' && ((fr * .35 + e.ty) % 3 | 0) < 2 ? 3 : 0, s = SPR[e.k][e.c][d][f], k = grow(s.height / LS + (e.k === 's' ? 3 : 0)) * (e.k === 's' ? .86 : 1) * (e.age < 1.5 ? .66 : 1);
+  shadow(X, Y - .5, s.width / LS * .42 * k, 1.9 * k); blit(s, X, Y - (mv && f === 2 ? .5 : 0), k); if (e.own) { const t = townById(e.own); if (t) { const y = Y - s.height / LS * k * (e.k === 's' ? .62 : .5); g.fillStyle = OUT; g.fillRect(X - 2 * k, y - .4 * k, 3 * k, 2.8 * k); g.fillStyle = t.color; g.fillRect(X - 1.6 * k, y, 2.2 * k, 2 * k); } }
+}
+function drawHouse(o, fr, B) {
+  const { t, h, n } = o, x = h % W * TS + 6, y = (h / W | 0) * TS + 11, k = kindOfHouse(t, h), s = k === 'hall' ? B.HALL : k === 'house' ? B.HOUSES[hash(h) * 4 | 0] : B.GERS[hash(h + 3) * 4 | 0], w = s.width / LS;
+  shadow(x, y - .6, w * .5, 3); blit(s, x, y);
+  if (o.home) { const cx = x + (k === 'ger' ? 1 : k === 'house' ? 7 : 12), cy = y - s.height / LS + 1; for (let q = 0; q < 3; q++) { const a = (fr * .28 + q / 3 + hash(h)) % 1; g.fillStyle = `rgba(245,240,230,${(.5 * (1 - a)).toFixed(2)})`; g.beginPath(); g.arc(cx + Math.sin(a * 5 + h) * 2 + a * 3, cy - a * 13, 1.2 + a * 2.6, 0, 7); g.fill(); } }  // утаа = гэртээ хүн байна
+  if (n === 0) flag(t, x - w / 2 - 3, y, fr);
+}
+function flag(t, x, y, fr) { g.fillStyle = OUT; g.fillRect(x - .9, y - 23, 1.8, 23); g.fillStyle = '#a9713f'; g.fillRect(x - .4, y - 22.5, .8, 22); for (let q = 0; q < 8; q++) { const v = Math.sin(fr * 4 - q * .7) * .8; g.fillStyle = OUT; g.fillRect(x + .5 + q, y - 23 + v, 1.1, 6); g.fillStyle = q > 5 ? '#f2c14e' : t.color; g.fillRect(x + .5 + q, y - 22.4 + v, 1.1, 4.8); } }
 
 function draw(now) {
   const z = cam.z * dpr, ox = Math.round(cv.width / 2 - cam.x * z), oy = Math.round(cv.height / 2 - cam.y * z);
-  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#1b5a78'; g.fillRect(0, 0, cv.width, cv.height);
-  g.setTransform(z, 0, 0, z, ox, oy); g.imageSmoothingEnabled = false;
-  g.fillStyle = '#0f4159'; g.fillRect(-4, -4, PW + 8, PH + 10); g.drawImage(land, 0, 0);
-  const x0 = clamp(Math.floor(-ox / z / TS) - 1, 0, W), x1 = clamp(Math.ceil((cv.width - ox) / z / TS) + 1, 0, W), y0 = clamp(Math.floor(-oy / z / TS) - 1, 0, H), y1 = clamp(Math.ceil((cv.height - oy) / z / TS) + 2, 0, H);
-  const sv = season(), fr = now / 1000;
-  // Суурин хоорондын зам: цэг = төрөл, нүүдэл, айлчлал; шар зурвас = худалдаа (их байх тусам зузаан)
-  for (const l of links) if (l.trail) { const hot = sel && sel.k === 't' && (sel.o.id === l.a || sel.o.id === l.b), a = townById(l.a); if (!a) continue; g.lineJoin = g.lineCap = 'round';
-    const line = () => { g.beginPath(); g.moveTo(a.x * TS, a.y * TS); for (const i of l.trail) g.lineTo(i % W * TS + 6, (i / W | 0) * TS + 6); g.stroke(); }, k = Math.max(1, 1.1 / cam.z);
-    if (l.trades || l.vol) { g.strokeStyle = '#5a3d1fa0'; g.lineWidth = (3.4 + Math.min(3, l.trades * .25)) * k; line(); g.strokeStyle = hot ? '#fff3b0' : '#f2c14e'; g.lineWidth = (1.6 + Math.min(2.4, l.trades * .2)) * k; line(); }
-    else { g.strokeStyle = hot ? '#ffffff' : '#ffffffb0'; g.lineWidth = (hot ? 2.4 : 1.7) * k; g.setLineDash([1, 6 * k]); line(); g.setLineDash([]); } g.lineCap = 'butt'; }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#2c6c84'; g.fillRect(0, 0, cv.width, cv.height); g.setTransform(z, 0, 0, z, ox, oy); g.imageSmoothingEnabled = z < 1.6;
+  const vx0 = Math.max(0, Math.floor(-ox / z)), vy0 = Math.max(0, Math.floor(-oy / z)), vx1 = Math.min(PW, Math.ceil((cv.width - ox) / z)), vy1 = Math.min(PH, Math.ceil((cv.height - oy) / z));
+  g.fillStyle = '#1f5268'; g.fillRect(-5, -5, PW + 10, PH + 10); if (vx1 > vx0 && vy1 > vy0) g.drawImage(land, vx0 * LS, vy0 * LS, (vx1 - vx0) * LS, (vy1 - vy0) * LS, vx0, vy0, vx1 - vx0, vy1 - vy0);
+  const x0 = clamp((vx0 / TS | 0) - 2, 0, W), x1 = clamp((vx1 / TS | 0) + 3, 0, W), y0 = clamp((vy0 / TS | 0) - 1, 0, H), y1 = clamp((vy1 / TS | 0) + 4, 0, H), sv = season(), fr = now / 1000, st = sv === 3 ? 2 : sv === 2 ? 1 : 0, B = sv === 3 ? WIN : SUM;
+  // Ус: аажим хөвөх долгион, гялбаа, эргийн зөөлөн давалгаа
+  for (let y = y0; y < Math.min(y1, H); y++) for (let x = x0; x < x1; x++) { const i = y * W + x; if (type[i] !== WATER) continue; const h = hash(i), X = x * TS, Y = y * TS, L = x > 0 && type[i - 1] !== WATER, Rr = x < W - 1 && type[i + 1] !== WATER, U = y > 0 && type[i - W] !== WATER, D = y < H - 1 && type[i + W] !== WATER;
+    if (L || Rr || U || D) { if (sv !== 3) { const a = .5 + .5 * Math.sin(fr * 1.1 + x * .9 + y * .7); g.fillStyle = `rgba(236,246,228,${(a * .34).toFixed(2)})`; const o = 2.4 + a * 1.6; if (U) g.fillRect(X + 2 + h * 4, Y + o, 4 + h * 3, .7); if (D) g.fillRect(X + 1 + h * 5, Y + TS - o, 4 + h * 2, .7); if (L) g.fillRect(X + o, Y + 2 + h * 4, .7, 3.5); if (Rr) g.fillRect(X + TS - o, Y + 3 + h * 3, .7, 3.5); } }
+    else if (h < .42 && cam.z > .8) { const a = (fr * .11 + hash(i + 7)) % 1, f = Math.sin(a * Math.PI), q = X + hash(i + 3) * 5 + a * 7, w = 4 + h * 8, r = Y + 3 + hash(i + 5) * 7 + Math.sin(fr * .8 + i) * .6; g.fillStyle = `rgba(214,238,226,${(f * .42).toFixed(2)})`; g.fillRect(q, r, w, .8); g.fillRect(q + w * .25, r - .9, w * .5, .8); if (h < .05) { const s = Math.abs(Math.sin(fr * 1.7 + i)); g.fillStyle = `rgba(255,250,220,${(s * .8).toFixed(2)})`; g.fillRect(X + 6, Y + 5, 1, 1); } } }
+  // Суурин хоорондын зам: цэг мөр = төрөл, нүүдэл, айлчлал; шороон зам = солилцоо (их байх тусам өргөн)
+  g.lineJoin = g.lineCap = 'round';
+  for (const l of links) if (l.trail) { const hot = sel && sel.k === 't' && (sel.o.id === l.a || sel.o.id === l.b), a = townById(l.a); if (!a) continue; const k = Math.max(1, 1.3 / cam.z);
+    if (l.trades || l.vol) { const w = 3.4 + Math.min(3.2, l.trades * .3); g.strokeStyle = hot ? '#fff0b5' : '#8d683fb0'; g.lineWidth = (w + 1.6) * k; road(l, a); g.strokeStyle = '#d0a66c'; g.lineWidth = w * k; road(l, a); g.strokeStyle = '#b1875299'; g.lineWidth = w * .3 * k; road(l, a); }
+    else { g.strokeStyle = hot ? '#fff8dc' : '#f6e7c4c0'; g.lineWidth = (hot ? 2.2 : 1.5) * k; g.setLineDash([.1, 5 * k]); road(l, a); g.setLineDash([]); } } g.lineCap = 'butt';
   // Тариалангийн талбай
-  for (const t of towns) for (const f of t.fields) { const x = f.i % W * TS, y = (f.i / W | 0) * TS; g.fillStyle = '#8f6a41'; g.fillRect(x, y, TS, TS); g.fillStyle = '#75532f'; for (let n = 1; n < TS; n += 3) g.fillRect(x, y + n + 1, TS, 1); if (f.g) { const h = 1 + (f.g * 2.4 | 0); g.fillStyle = f.g >= 1 ? '#f0c93f' : f.g > .5 ? '#7fb13c' : '#5f9a3a'; for (let n = 0; n < TS; n += 3) for (let m = n & 1; m < TS; m += 2) g.fillRect(x + m, y + n + 2 - h, 1, h); } }
-  // Усны гялбаа
-  g.fillStyle = '#a9dbe2'; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = y * W + x; if (type[i] === WATER && hash(i) < .3) { const p = (fr * .35 + hash(i + 7)) % 1; if (p < .45) g.fillRect(x * TS + (hash(i + 3) * 6 | 0) + (p * 6 | 0), y * TS + 5, 4, 1); } }
-  // Өвлийн цас
-  if (sv === 3) { g.fillStyle = '#eef5fa66'; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (type[y * W + x] !== WATER) g.fillRect(x * TS, y * TS, TS, TS); }
-  // Мөр мөрөөр: ард байгаа нь эхэлж зурагдана
-  const rows = Array.from({ length: H }, () => []);
-  for (const t of towns) { t.houses.forEach((h, n) => rows[h / W | 0].push([2, h, t, n])); if (!t.houses.length) rows[t.y | 0].push([3, t]); } for (const t of ruins) rows[t.y | 0].push([4, t]);
-  for (const a of animals) rows[clamp(a.y | 0, 0, H - 1)].push([1, a]); for (const p of people) if (p.age >= 3) rows[clamp(p.y | 0, 0, H - 1)].push([0, p]);
-  const set = TREES[sv === 3 ? 2 : sv === 2 ? 1 : 0], built = new Set(); for (const t of towns) for (const h of t.houses) built.add(h);
+  for (const t of towns) for (const f of t.fields) { const X = f.i % W, Yy = f.i / W | 0; if (X < x0 - 1 || X > x1 || Yy < y0 - 1 || Yy > y1) continue; const x = X * TS, y = Yy * TS; g.fillStyle = '#a5774a'; g.fillRect(x + .3, y + .3, TS - .6, TS - .6); for (let n = 0; n < 4; n++) { g.fillStyle = '#83592f'; g.fillRect(x + .5, y + 1.8 + n * 3, TS - 1, 1); if (f.g) { const h = 1 + f.g * 2.8, c = f.g >= 1 ? ['#f1c64a', '#d99a2b'] : f.g > .5 ? ['#9bb848', '#6f9a3c'] : ['#84ab45', '#5f8f3b']; for (let m = 0; m < 6; m++) { const sx = x + 1 + m * 1.9 + (n & 1) * .6, sw = Math.sin(fr * 1.6 + sx * .3) * .3 * f.g; g.fillStyle = c[1]; g.fillRect(sx, y + 2.4 + n * 3 - h * .7, .8, h * .7); g.fillStyle = c[0]; g.fillRect(sx - .2 + sw, y + 2.4 + n * 3 - h, 1.2, h * .55); } } } }
+  // Бүх босоо дүрсийг Y-ээр эрэмбэлж зурна
+  const rows = Array.from({ length: H }, () => []), busy = new Set(), atHome = new Set(), put = (y, k, o) => { const r = clamp(y / TS | 0, 0, H - 1); if (r >= y0 && r < y1) rows[r].push({ y, k, o }); };
+  for (const p of people) if (p.home >= 0 && at(p.x, p.y) === p.home) atHome.add(p.home);
+  for (const t of towns) { t.houses.forEach((h, n) => { for (const q of [0, -1, 1, W, W - 1, W + 1]) busy.add(h + q); put((h / W | 0) * TS + 11, 2, { t, h, n, home: atHome.has(h) }); }); for (const e of t.extra) { for (const q of [0, -1, 1, W]) busy.add(e.i + q); if (e.k === 'pen') { const x = e.i % W * TS + 6, y = (e.i / W | 0) * TS + 6; put(y - 12, 7, [x, y - 12]); put(y + 14, 7, [x, y + 14]); put(y + 1, 8, [x, y]); } else put((e.i / W | 0) * TS + 11, 6, e); } for (const s of tentSpots(t)) put(s[1] * TS, 5, s); if (!t.houses.length || t.level < 2) put(t.y * TS + 9, 3, t); } for (const t of ruins) put(t.y * TS + 4, 4, t);
+  for (const a of animals) put((a.py + (a.y - a.py) * alpha) * TS, 1, a); for (const p of people) if (p.age >= 3) put((p.py + (p.y - p.py) * alpha) * TS, 0, p);
+  const tiny = cam.z < .9;
   for (let y = y0; y < y1; y++) {
-    for (let x = x0; x < x1; x++) { const i = y * W + x, t = type[i];
-      if (t === MOUNT) { const inner = y > 0 && y < H - 1 && x > 0 && x < W - 1 && type[i - 1] === MOUNT && type[i + 1] === MOUNT && type[i + W] === MOUNT && type[i - W] === MOUNT, s = PEAKS[hash(i) * 3 | 0][inner ? 1 : 0]; if (inner || (x + y & 1) || hash(i) > .5) g.drawImage(s, x * TS + 6 - (s.width >> 1), y * TS + 13 - s.height); }
-      else if (t === FOREST && !built.has(i)) { const k = wood[i] < .35 ? .55 : wood[i] < .65 ? .8 : 1, s = set[hash(i) < .45 ? 0 : hash(i) < .75 ? 1 : 2], w = 12 * k, h = 17 * k; g.drawImage(s, x * TS + (hash(i + 5) * 5 - 2 | 0) + 6 - w / 2, y * TS + 8 + (hash(i + 9) * 4 | 0) - h, w, h); if (wood[i] > .7 && hash(i + 2) > .45) g.drawImage(set[0], x * TS + 6, y * TS - 2, 9, 13); } }
-    for (const o of rows[y]) {
-      if (o[0] === 4) { g.drawImage(RUIN, o[1].x * TS - 6, o[1].y * TS); continue; }
-      if (o[0] === 3) { const x = o[1].x * TS, y = o[1].y * TS; g.drawImage(FIRES[fr * 5 & 1], x, y); g.fillStyle = '#4a3322'; g.fillRect(x - 4, y - 13, 1, 17); g.fillStyle = o[1].color; g.fillRect(x - 3, y - 13, 5, 3); continue; }
-      if (o[0] === 2) { const [, h, t, n] = o, x = h % W * TS + 6, yy = y * TS + 11, s = n === 0 && t.level >= 3 ? TOWER : t.level >= 3 && n % 3 ? HOUSE : GER;
-        g.fillStyle = '#14343b38'; g.fillRect(x - 8, yy - 1, 17, 2); g.drawImage(s, x - (s.width >> 1), yy - s.height);
-        if (n === 0) { if (s === GER) g.drawImage(FIRES[fr * 5 & 1], x + 9, yy - 3); g.fillStyle = '#4a3322'; g.fillRect(x - 11, yy - 17, 1, 17); g.fillStyle = t.color; g.fillRect(x - 10, yy - 17, 5, 3); g.fillRect(x - 10, yy - 14, 3 + (fr * 3 & 1), 1); }
-        continue; }
-      const e = o[1], X = e.px + (e.x - e.px) * alpha, Y = e.py + (e.y - e.py) * alpha, mv = e.x !== e.px || e.y !== e.py, d = e.f < 0 ? 1 : 0, fm = mv && !paused ? (fr * 7 + X) & 1 : 0;
-      const s = o[0] ? SPR[e.k][e.c][d][fm] : (e.age < 14 ? SPR.kid : e.age > 62 ? SPR.old : e.sex === 'f' ? SPR.f : SPR.h)[e.c][d][fm], k = o[0] && e.age < 1.5 ? .7 : 1, young = !o[0] && e.age < 14 ? .7 + e.age * .03 : 1, w = s.width * k * young, h = s.height * k * young, px = Math.round(X * TS - w / 2), py = Math.round(Y * TS - h);
-      g.fillStyle = '#14343b40'; g.fillRect(px, py + h - 1, w, 1.5); g.drawImage(s, px, py, w, h);
-      if (o[0] && e.own) { const t = townById(e.own); if (t) { g.fillStyle = t.color; g.fillRect(px + w / 2 - 1, py + h * .4 - 1, 2, 2); } }
-      if (!o[0] && e.mis) { const t = townById(e.t); g.fillStyle = '#5a3d1f'; g.fillRect(px - (d ? -3 : 3), py + 1, 5, 6); g.fillStyle = { food: '#b9d84c', wood: '#c98a4f', stone: '#c4c2bb' }[e.mis.got ? e.mis.want : e.mis.n ? e.mis.good : ''] || '#e2ddcd'; g.fillRect(px - (d ? -4 : 2), py + 2, 3, 4); if (t) { g.fillStyle = '#4a3322'; g.fillRect(px + 1, py - 7, 1, 7); g.fillStyle = t.color; g.fillRect(px + 2, py - 7, 4, 3); } }
-      if (!o[0] && e.carry) { g.fillStyle = { wood: '#7a4a28', stone: '#8f8d88', water: '#4aa9dc', food: '#b9d84c' }[e.cargo]; g.fillRect(px + (d ? 3 : -1), py + 3, 3, 3); }
-      if (!o[0] && cam.z > 1.4) { const ic = e.joy > tick ? ICON.heart : e.thirst > 80 ? ICON.drop : e.hunger > 82 ? ICON.food : e.health < 35 && e.age < 60 ? ICON.hurt : e.g === 'chat' ? ICON.talk : null; if (ic) g.drawImage(ic, px + 2 - (ic.width >> 1), py - ic.height - 1 - (fr * 2 & 1)); }
+    const L = rows[y]; for (let x = x0; x < x1; x++) { const i = y * W + x, t = type[i]; if (t === WATER || t === DRY || busy.has(i) || plow[i]) continue; const ds = decorOf(i); if (!ds.length || yard[i] > .4) continue; for (let n = 0; n < ds.length; n++) { if (tiny && n > 1) break; const d = ds[n]; L.push({ y: d.y, k: 9, o: d, i }); } }
+    L.sort((a, b) => a.y - b.y);
+    for (const r of L) { const o = r.o;
+      if (r.k === 9) { if (o.sp) { const s = TREE[o.sp][st][o.v], k = o.k * (o.sp === 'bush' ? 1 : .42 + .58 * Math.min(1, wood[r.i] * 1.35)); if (cam.z > 1.2) shadow(o.x + 1.5, o.y - .5, s.width / LS * .4 * k, 2 * k); blit(s, o.x, o.y, k); } else if (o.im) blit(o.im, o.x, o.y, o.k); else { const s = (sv === 3 ? PEAKW : PEAKS)[o.pk][o.s], w = s.width / LS * o.k, h = s.height / LS * o.k; if (o.f) { g.save(); g.translate(o.x, 0); g.scale(-1, 1); g.drawImage(s, -w / 2, o.y - h, w, h); g.restore(); } else g.drawImage(s, o.x - w / 2, o.y - h, w, h); } }
+      else if (r.k === 0) drawPerson(o, fr); else if (r.k === 1) drawAnimal(o, fr); else if (r.k === 2) drawHouse(o, fr, B);
+      else if (r.k === 3) { const x = o.x * TS + (o.houses.length ? 15 : 0), y = o.y * TS + 9; g.fillStyle = `rgba(255,170,60,${.14 + .05 * Math.sin(fr * 9)})`; g.beginPath(); g.ellipse(x, y - 2, 12, 7, 0, 0, 7); g.fill(); blit(FIRES[(fr * 7 | 0) % 3], x, y); if (!o.houses.length) flag(o, x - 9, y, fr); }
+      else if (r.k === 4) blit(RUIN, o.x * TS, o.y * TS + 4); else if (r.k === 5) { shadow(o[0] * TS, o[1] * TS, 7, 2); blit(B.TENT, o[0] * TS, o[1] * TS); } else if (r.k === 6) { const x = o.i % W * TS + 6; shadow(x, r.y, 12, 3); blit(B.STORE, x, r.y); } else if (r.k === 7) for (let n = -2; n < 3; n++) blit(FENCE, o[0] + n * 6, o[1]); else if (r.k === 8) for (const q of [-15, 15]) for (let n = -1; n < 3; n++) { g.fillStyle = OUT; g.fillRect(o[0] + q - 1, o[1] + n * 6 - 6, 2, 6); g.fillStyle = '#b98a52'; g.fillRect(o[0] + q - .5, o[1] + n * 6 - 5.5, 1, 6); }
     }
   }
+  // Модны ард орсон хүн бүдэг харагдаж, алдагдахгүй
+  if (cam.z > 1.2) { g.globalAlpha = .42; for (const p of people) if (p.age >= 3 && p.x > x0 && p.x < x1 && p.y > y0 && p.y < y1 && (type[at(p.x, p.y)] === FOREST || p.y < H - 1 && type[at(p.x, p.y + 1)] === FOREST)) drawPerson(p, fr); g.globalAlpha = 1; }
+  skyArt(fr, sv);
+  // Нар, сүүдрийн дулаан өнгө
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'soft-light'; g.fillStyle = ['#ffe2a050', '#ffd07a58', '#ffb04a66', '#cfe0ff38'][sv]; g.fillRect(0, 0, cv.width, cv.height); g.globalCompositeOperation = 'source-over'; g.setTransform(z, 0, 0, z, ox, oy);
+  // Сонгосон зүйл, бийрийн хүрээ, очсон газрын тэмдэг
+  g.lineWidth = 2 / cam.z;
+  if (sel && sel.k === 'h' && sel.o.path) { g.fillStyle = '#fff6d8d0'; for (const i of sel.o.path) { g.beginPath(); g.arc(i % W * TS + 6, (i / W | 0) * TS + 6, 1.2, 0, 7); g.fill(); } }
+  if (sel && sel.k !== 'g') { const o = sel.o, b = sel.k === 't', c = sel.k === 'b', X = c ? o.h % W + .5 : b ? o.x : o.px + (o.x - o.px) * alpha, Y = c ? (o.h / W | 0) + .9 : b ? o.y + .4 : o.py + (o.y - o.py) * alpha, k = c || b ? 1 : grow(14); g.strokeStyle = '#3b2419'; g.lineWidth = 4 / cam.z; for (let q = 0; q < 2; q++) { g.beginPath(); g.ellipse(X * TS, Y * TS, (b ? 28 : c ? 15 : 8) * k, (b ? 18 : c ? 6 : 4) * k, 0, 0, 7); g.stroke(); g.strokeStyle = '#ffe9a8'; g.lineWidth = 2 / cam.z; } }
+  if (ping) { const a = (now - ping.t) / 2200; if (a > 1) ping = null; else for (const q of [0, .35]) { const b = (a * 2.4 + q) % 1; g.strokeStyle = `rgba(255,240,180,${(1 - b).toFixed(2)})`; g.lineWidth = 2.5 / cam.z; g.beginPath(); g.ellipse(ping.x * TS, ping.y * TS, 6 + b * 26, 4 + b * 17, 0, 0, 7); g.stroke(); } }
+  g.lineWidth = 2 / cam.z; g.strokeStyle = '#fff8e0d8'; if (hover && (tool.g === 0 || SKY[tool.id])) { g.beginPath(); g.arc(hover[0] * TS, hover[1] * TS, (SKY[tool.id] ? SKY[tool.id].r : Math.max(.5, brush)) * TS, 0, 7); g.stroke(); }
+  // Суурингийн нэр
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; const tag = (s, x, y, f, c, bg) => { g.font = `700 ${f}px Rubik,system-ui,sans-serif`; const w = g.measureText(s).width + 16, h = f + 9; g.fillStyle = bg; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, y - h / 2, w, h, h / 2) : g.rect(x - w / 2, y - h / 2, w, h); g.fill(); g.fillStyle = c; g.fillText(s, x, y + .5); };
+  for (const t of towns) { const x = toScreen(t.x, t.y)[0]; tag(`${t.name} ${t.pop || ''}`, x, labelY(t), 12 + Math.min(3, t.level), t.dry ? '#ffd27a' : '#fff6e2', '#3b2419d0'); }
+  if (sel && sel.k === 'h') { const [x, y] = toScreen(sel.o.x, sel.o.y); tag(sel.o.n, x, y + 14, 13, '#fff', '#cf3b2af0'); }
+}
+
+function skyArt(fr, sv) {
   // Тэнгэрийн үзэгдэл
   for (const c of sky) { const x = c.x * TS, y = c.y * TS, R = c.r * TS, a = Math.min(1, c.t / 20, (c.T - c.t) / 8 + .3);
     if (c.k === 'rain') { g.globalAlpha = a * .2; g.fillStyle = '#14343b'; g.beginPath(); g.ellipse(x, y, R, R * .9, 0, 0, 7); g.fill();
@@ -944,16 +1074,6 @@ function draw(now) {
       g.globalAlpha = a; g.fillStyle = '#f6c440'; g.beginPath(); g.arc(x, y - R, 9, 0, 7); g.fill(); g.strokeStyle = '#f6c440'; g.lineWidth = 2; for (let n = 0; n < 8; n++) { const q = n * .785 + fr * .2; g.beginPath(); g.moveTo(x + Math.cos(q) * 12, y - R + Math.sin(q) * 12); g.lineTo(x + Math.cos(q) * 17, y - R + Math.sin(q) * 17); g.stroke(); } }
     else { g.globalAlpha = a * .34; g.fillStyle = '#26333f'; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.strokeStyle = '#e6edf0'; g.lineWidth = 1.5; g.globalAlpha = a * .7; for (let n = 0; n < 16; n++) { const q = hash(n + c.t0), rr = R * (.2 + q * .8), st = fr * (5 - q * 3) + n * 1.7; g.beginPath(); g.arc(x, y, rr, st, st + .9); g.stroke(); } g.fillStyle = sv === 3 ? '#ffffff' : '#d9c08a'; for (let n = 0; n < 26; n++) { const q = hash(n * 7 + c.t0), st = fr * (4 - q * 2) + n; g.fillRect(x + Math.cos(st) * R * q, y + Math.sin(st) * R * q, 2, 1); } }
     g.globalAlpha = 1; }
-  // Сонгосон зүйл, бийрийн хүрээ
-  g.lineWidth = 2 / cam.z;
-  if (sel && sel.k === 'h' && sel.o.path) { g.fillStyle = '#ffffffc0'; for (const i of sel.o.path) g.fillRect(i % W * TS + 5, (i / W | 0) * TS + 5, 2, 2); }
-  if (sel && sel.k !== 'g') { const o = sel.o, X = sel.k === 't' ? o.x : o.px + (o.x - o.px) * alpha, Y = sel.k === 't' ? o.y : o.py + (o.y - o.py) * alpha; g.strokeStyle = '#fff'; g.beginPath(); g.ellipse(X * TS, Y * TS, sel.k === 't' ? 26 : 8, sel.k === 't' ? 18 : 5, 0, 0, 7); g.stroke(); }
-  if (hover && tool.g === 0) { g.strokeStyle = '#ffffffd0'; g.beginPath(); g.arc(hover[0] * TS, hover[1] * TS, Math.max(.5, brush) * TS, 0, 7); g.stroke(); }
-  if (hover && SKY[tool.id]) { g.strokeStyle = '#ffffffd0'; g.beginPath(); g.arc(hover[0] * TS, hover[1] * TS, SKY[tool.id].r * TS, 0, 7); g.stroke(); }
-  // Суурингийн нэр
-  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  for (const t of towns) { const x = toScreen(t.x, t.y)[0], f = 12 + t.level; g.font = `700 ${f}px Rubik,system-ui,sans-serif`; const s = `${t.name} ${t.pop || ''}`, Y = labelY(t); g.lineWidth = 4; g.strokeStyle = '#14343be0'; g.strokeText(s, x, Y); g.fillStyle = t.dry ? '#ffd27a' : '#fff'; g.fillText(s, x, Y); }
-  if (sel && sel.k === 'h') { const o = sel.o, [x, y] = toScreen(o.x, o.y); g.font = '700 13px Rubik,system-ui,sans-serif'; g.lineWidth = 4; g.strokeStyle = '#cf3b2a'; g.strokeText(o.n, x, y + 12); g.fillStyle = '#fff'; g.fillText(o.n, x, y + 12); }
 }
 
 /* ============================================================
@@ -979,13 +1099,13 @@ const TOOLS = [
   { id: 'rules', g: 2, name: 'Дүрэм', hint: '' },
   { id: 'time', g: 2, name: `${WARP_YEARS} жил алгасах`, hint: '' }];
 const SKY = { rain: { r: 4, t: 130, v: .012 }, dry: { r: 11, t: YEAR * 1.5, v: 0 }, storm: { r: 5, t: 220, v: .05 } };
-let tool = TOOLS[0], brush = 1.6, tab = 0;
-function icon(t) { const c = document.createElement('canvas'); const life = t.k || t.id === 'human'; c.width = c.height = life ? 16 : 24; const q = c.getContext('2d'); q.imageSmoothingEnabled = false;
-  const fill = (a, b) => { for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++) { q.fillStyle = hash(x * 91 + y * 7) > .7 ? b : a; q.fillRect(x, y, 1, 1); } }, put = (s, x = (c.width - s.width) / 2 | 0, y = (c.height - s.height) / 2 | 0) => q.drawImage(s, x, y);
-  if (t.g === 0) { fill(...[['#3187ae', '#3b93b8'], ['#8cae50', '#76a64a'], ['#669d47', '#5a8f40'], ['#918f86', '#837f78'], ['#e6c27c', '#dcb36a']][t.t]);
-    if (t.t === WATER) { q.fillStyle = '#c4e8e4'; [[4, 6], [13, 10], [6, 15], [15, 18]].forEach(p => q.fillRect(...p, 6, 1)); } if (t.t === MOUNT) put(PEAKS[1][1], 1, 1); if (t.t === FOREST) { put(TREES[0][1], 11, 2); put(TREES[0][0], 2, 5); } if (t.t === DESERT) { q.fillStyle = '#c99a4e'; for (let x = 0; x < 24; x++) for (const y of [7, 14, 20]) q.fillRect(x, y + Math.round(Math.sin(x * .5 + y) * 1.5), 1, 1); } if (t.t === STEPPE) { q.fillStyle = '#4f8138'; [[5, 6], [14, 5], [9, 13], [18, 14], [4, 18]].forEach(([x, y]) => { q.fillRect(x, y, 1, 3); q.fillRect(x + 2, y + 1, 1, 2); }); } }
-  else if (t.id === 'human') { fill('#8cae50', '#80a44c'); put(SPR.h[1][0][0], 3, 4); put(SPR.h[0][0][0], 9, 4); } else if (t.k) { fill('#8cae50', '#80a44c'); put(SPR[t.k][0][0][0]); }
-  else { q.imageSmoothingEnabled = true; q.strokeStyle = q.fillStyle = '#14343b'; q.lineWidth = 2; q.lineCap = 'round'; const L = (...p) => { q.beginPath(); p.forEach(a => q.lineTo(...a)); q.stroke(); };
+let tool = TOOLS[0], brush = 1.6;
+function icon(t) { const c = document.createElement('canvas'); const life = t.k || t.id === 'human'; c.width = c.height = life ? 44 : 48; const q = c.getContext('2d'); q.imageSmoothingEnabled = false;
+  const fill = (a, b) => { for (let y = 0; y < 48; y++) for (let x = 0; x < 48; x++) { q.fillStyle = hash(x * 91 + y * 7) > .72 ? b : a; q.fillRect(x, y, 1, 1); } }, put = (s, x = (c.width - s.width) / 2 | 0, y = (c.height - s.height) / 2 | 0) => q.drawImage(s, x, y);
+  if (t.g === 0) { fill(...[['#52a3a6', '#5eadab'], ['#a3b04e', '#93a64a'], ['#6f8040', '#7b8a44'], ['#a39a8c', '#968d80'], ['#ecca86', '#e4be76']][t.t]);
+    if (t.t === WATER) { q.fillStyle = '#e6f0dc'; [[6, 10, 14], [26, 18, 14], [10, 29, 12], [28, 38, 12]].forEach(([x, y, w]) => { q.fillRect(x, y, w, 2); q.fillRect(x + 3, y - 2, w - 6, 2); }); } if (t.t === MOUNT) q.drawImage(PEAKS[1][1], 0, 4, 48, 42); if (t.t === FOREST) { put(TREE.birch[0][0], 20, 4); put(TREE.pine[0][4], 2, 0); } if (t.t === DESERT) { q.fillStyle = '#cf9f55'; for (let x = 0; x < 48; x++) for (const y of [14, 28, 41]) q.fillRect(x, y + Math.round(Math.sin(x * .25 + y) * 3), 1, 2); } if (t.t === STEPPE) { [[8, 8], [30, 12], [18, 24], [36, 32], [8, 36]].forEach(([x, y], n) => put(n === 2 ? FLOWER[0] : TUFT[0], x, y)); } }
+  else if (t.id === 'human') { fill('#a3b04e', '#93a64a'); put(personSprite('m', 1, 0, 0), 4, 8); put(personSprite('f', 0, 0, 0), 22, 8); } else if (t.k) { fill('#a3b04e', '#93a64a'); put(SPR[t.k][0][0][0]); }
+  else { q.imageSmoothingEnabled = true; q.strokeStyle = q.fillStyle = '#14343b'; q.scale(2, 2); q.lineWidth = 2; q.lineCap = 'round'; const L = (...p) => { q.beginPath(); p.forEach(a => q.lineTo(...a)); q.stroke(); };
     if (t.id === 'hand') { L([12, 3], [12, 21]); L([3, 12], [21, 12]); L([9, 5.5], [12, 3], [15, 5.5]); L([9, 18.5], [12, 21], [15, 18.5]); L([5.5, 9], [3, 12], [5.5, 15]); L([18.5, 9], [21, 12], [18.5, 15]); }
     if (t.id === 'erase') { q.strokeStyle = '#cf3b2a'; L([6, 6], [18, 18]); L([18, 6], [6, 18]); }
     if (t.id === 'rain') { q.drawImage(CLOUD, 0, 1, 24, 11); q.strokeStyle = '#3187ae'; [[6, 15], [12, 14], [18, 15], [9, 19], [15, 19]].forEach(([x, y]) => L([x, y], [x - 1, y + 3])); }
@@ -995,18 +1115,20 @@ function icon(t) { const c = document.createElement('canvas'); const life = t.k 
     if (t.id === 'time') { q.fillStyle = '#cf3b2a'; for (const x of [3, 12]) { q.beginPath(); q.moveTo(x, 5); q.lineTo(x + 9, 12); q.lineTo(x, 19); q.fill(); } } }
   return c; }
 { const box = $('tools'), groups = [0, 1, 2].map(n => { const d = document.createElement('div'); d.className = 'grp'; d.id = 'g' + n; return d; });
-  for (const t of TOOLS) { const b = document.createElement('button'); b.className = 'tool'; b.id = t.id === 'hand' ? 'hand' : 'tool-' + t.id; b.append(icon(t), t.name); b.onclick = () => t.id === 'time' ? startWarp() : t.id === 'rules' ? sheet('rules') : pick(t); t.el = b; (t.g < 0 ? box : groups[t.g]).append(b); }
-  box.append(...groups); for (const b of $('tabs').children) b.onclick = () => showTab(+b.dataset.g);
+  for (const t of TOOLS) { const b = document.createElement('button'); b.className = t.id === 'hand' ? '' : 'tool'; b.id = t.id === 'hand' ? 'hand' : 'tool-' + t.id; b.append(icon(t)); const l = document.createElement('span'); l.textContent = t.name; b.append(l); b.onclick = () => t.id === 'time' ? (startWarp(), tray = -1, sync()) : t.id === 'rules' ? sheet('rules') : pick(t); t.el = b; t.g < 0 ? $('tabs').prepend(b) : groups[t.g].append(b); }
+  box.append(...groups); for (const b of $('tabs').querySelectorAll('[data-g]')) b.onclick = () => showTab(+b.dataset.g);
   for (const [r, s] of [[.5, 6], [1.6, 12], [3.4, 20]]) { const b = document.createElement('button'); b.innerHTML = `<i style="width:${s}px;height:${s}px"></i>`; b.setAttribute('aria-label', r < 1 ? 'Жижиг бийр' : r < 2 ? 'Дунд бийр' : 'Том бийр'); b.onclick = () => { brush = r; sync(); }; b.r = r; $('brush').append(b); } }
-function pick(t) { tool = t; if (t.g >= 0) tab = t.g; if (t.id !== 'hand') select(null); sync(); }
-function showTab(n) { tab = n; sync(); }
+const GROUPS = [['Газар', 'forest'], ['Амьд', 's'], ['Тэнгэр', 'rain']]; let tray = -1;   // нээлттэй хэсэг, -1 = хаалттай
+function pick(t) { tool = t; tray = -1; if (t.id !== 'hand') select(null); sync(); }
+function showTab(n) { tray = tray === n ? -1 : n; sync(); }
 function sync() {
-  for (const t of TOOLS) t.el.setAttribute('aria-pressed', t === tool); for (const b of $('tabs').children) b.setAttribute('aria-selected', +b.dataset.g === tab);
-  [0, 1, 2].forEach(n => $('g' + n).classList.toggle('show', n === tab)); $('hintT').textContent = tool.hint;
-  $('brush').style.visibility = tool.g === 0 ? '' : 'hidden'; $('brush').style.width = tool.g === 0 ? '' : '0'; for (const b of $('brush').children) b.setAttribute('aria-pressed', b.r === brush);
-  for (const b of $('speed').children) b.setAttribute('aria-pressed', +b.dataset.v === speed); $('pause').textContent = paused ? 'Үргэлжлүүлэх' : 'Түр зогсоох'; $('pause').classList.toggle('on', paused); layout();
+  for (const t of TOOLS) t.el.setAttribute('aria-pressed', t === tool);
+  for (const b of $('tabs').querySelectorAll('[data-g]')) { const n = +b.dataset.g, on = tool.g === n, t = on ? tool : TOOLS.find(t => t.id === GROUPS[n][1]); b.setAttribute('aria-expanded', tray === n); b.setAttribute('aria-pressed', on); b.replaceChildren(icon(t), Object.assign(document.createElement('span'), { textContent: on ? tool.name : GROUPS[n][0] })); }
+  $('tools').hidden = tray < 0; [0, 1, 2].forEach(n => $('g' + n).classList.toggle('show', n === tray)); $('hint').hidden = tool.id === 'hand' || tray >= 0; $('hintT').textContent = tool.hint;
+  $('brush').hidden = tool.g !== 0; for (const b of $('brush').children) b.setAttribute('aria-pressed', b.r === brush);
+  for (const b of $('speed').children) b.setAttribute('aria-pressed', +b.dataset.v === speed); $('pause').lastElementChild.textContent = paused ? 'Үргэлжлүүлэх' : 'Түр зогсоох'; $('pause').setAttribute('aria-label', $('pause').lastElementChild.textContent); $('pauseI').setAttribute('d', paused ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'); $('pause').classList.toggle('on', paused); layout();
 }
-function layout() { const d = $('dock').getBoundingClientRect(), t = $('top').getBoundingClientRect(); $('zoom').style.bottom = $('card').style.bottom = vh - d.top + 8 + 'px'; $('log').style.top = t.bottom + 8 + 'px'; $('card').style.maxHeight = Math.min(d.top - t.bottom - 16, vw < 700 ? vh * .4 : 520) + 'px'; }
+function layout() { const d = $('dock').getBoundingClientRect(), t = $('top').getBoundingClientRect(), wide = vw >= 1100; $('zoom').style.bottom = $('card').style.bottom = (wide ? 8 : vh - d.top + 8) + 'px'; $('feedL').style.top = t.bottom + 6 + 'px'; $('card').style.maxHeight = Math.min((wide ? vh : d.top) - t.bottom - 16, vw < 700 ? vh * .42 : 560) + 'px'; }
 
 function apply(x, y, first) {                       // хэрэгслийг нэг цэгт хэрэглэх
   if (tool.g === 0) { const r = brush; for (let b = Math.floor(y - r); b <= y + r; b++) for (let a = Math.floor(x - r); a <= x + r; a++) if (inside(a, b) && (Math.hypot(a + .5 - x, b + .5 - y) <= r || (a === (x | 0) && b === (y | 0)))) { if (tool.t === WATER && type[b * W + a] !== WATER) drawn.push(b * W + a); setTile(b * W + a, tool.t); } }
@@ -1016,7 +1138,7 @@ function apply(x, y, first) {                       // хэрэгслийг нэ
   else if (SKY[tool.id] && inside(x, y)) cast(tool.id, x, y);
 }
 function cast(k, x, y) { const s = SKY[k]; if (sky.length > 9) sky.shift(); const a = rnd() * 6.28; sky.push({ k, x, y, r: s.r, t: s.t, T: s.t, t0: ri(999), vx: k === 'rain' ? s.v : Math.cos(a) * s.v, vy: k === 'rain' ? 0 : Math.sin(a) * s.v });
-  const near = towns.filter(t => Math.hypot(t.x - x, t.y - y) < s.r), w = { rain: 'Бороо орлоо', dry: 'Ган эхэллээ', storm: 'Шуурга дэгдлээ' }[k]; for (const t of near) tlog(t, w); news(near.length ? `${w}: ${near.map(t => t.name).join(', ')}` : w, k !== 'rain'); }
+  const near = towns.filter(t => Math.hypot(t.x - x, t.y - y) < s.r), w = { rain: 'Бороо орлоо', dry: 'Ган эхэллээ', storm: 'Шуурга дэгдлээ' }[k]; for (const t of near) tlog(t, w); news(near.length ? `${w}: ${near.map(t => t.name).join(', ')}` : w, k !== 'rain', { x, y }); }
 let drawn = [], last = null; const gap = () => tool.g === 0 ? .45 : SKY[tool.id] ? SKY[tool.id].r * 1.4 : tool.id === 'erase' ? .6 : 1.6;
 function stroke(x, y) { if (!last) { apply(x, y, true); last = [x, y]; return; } let d = Math.hypot(x - last[0], y - last[1]); const s = gap(); while (d >= s) { last = [last[0] + (x - last[0]) * s / d, last[1] + (y - last[1]) * s / d]; apply(last[0], last[1]); d = Math.hypot(x - last[0], y - last[1]); } }
 
@@ -1034,9 +1156,9 @@ cv.addEventListener('pointermove', e => {
   const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1];
   if (mode === 'wait') { if (Math.hypot(dx, dy) < 8) return; begin(...p); }
   p[0] = e.clientX; p[1] = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
-  if (mode === 'pan') { cam.x -= dx / cam.z; cam.y -= dy / cam.z; limit(); }
+  if (mode === 'pan') { camTo = null; cam.x -= dx / cam.z; cam.y -= dy / cam.z; limit(); }
   else if (mode === 'draw') { hover = toWorld(...p); stroke(...hover); }
-  else if (mode === 'pinch' && pts.size === 2) { const [a, b] = [...pts.values()], n = { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1 }; if (pinch) { cam.x -= (n.x - pinch.x) / cam.z; cam.y -= (n.y - pinch.y) / cam.z; zoomAt(n.d / pinch.d, n.x, n.y); } pinch = n; }
+  else if (mode === 'pinch' && pts.size === 2) { const [a, b] = [...pts.values()], n = { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1 }; if (pinch) { camTo = null; cam.x -= (n.x - pinch.x) / cam.z; cam.y -= (n.y - pinch.y) / cam.z; zoomAt(n.d / pinch.d, n.x, n.y); } pinch = n; }
 });
 function up(e) { const p = pts.get(e.pointerId); if (!p) return; pts.delete(e.pointerId);
   if (mode === 'wait' && e.type === 'pointerup') begin(...p);
@@ -1048,24 +1170,28 @@ cv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.exp(-clamp(e
 for (const ev of ['gesturestart', 'dblclick']) document.addEventListener(ev, e => e.preventDefault());
 
 /* Мэдээллийн карт */
-function inspect(x, y) {
-  let best = 1.1, o = null, k = ''; for (const p of people) if (p.age >= 3) { const d = Math.hypot(p.x - x, p.y - .35 - y); if (d < best) { best = d; o = p; k = 'h'; } } for (const a of animals) { const d = Math.hypot(a.x - x, a.y - .3 - y); if (d < best) { best = d; o = a; k = 'a'; } }
-  const t = towns.find(t => Math.hypot(t.x - x, t.y - .4 - y) < 1.3 || t.houses.some(h => Math.abs(h % W + .5 - x) < .8 && Math.abs((h / W | 0) + .4 - y) < .8)) || towns.find(t => { const [a, b] = toScreen(t.x, t.y), [c, d] = toScreen(x, y); return Math.abs(a - c) < 55 && Math.abs(labelY(t) - d) < 14; }) || !o && ruins.find(t => Math.hypot(t.x - x, t.y - y) < 1.6);
-  if (t && best > .45) { o = t; k = 't'; } select(o ? { k, o } : null);
+function inspect(x, y) {                             // дэлгэцийн зайгаар хайна: хол харж байхад ч хуруугаар дарж болно
+  const [sx, sy] = toScreen(x, y), z = cam.z; let o = null, k = '', best = 1e9; const tryIt = (e, kk, h, lead) => { const [a, b] = toScreen(e.x, e.y), q = grow(h) * h * z, d = Math.hypot((a - sx), (b - q * .5 - sy) * .8); if (d < Math.max(21, q * .62) && d - lead < best) { best = d - lead; o = e; k = kk; } };
+  for (const t of towns) if (Math.abs(toScreen(t.x, t.y)[0] - sx) < 60 && Math.abs(labelY(t) - sy) < 17) return select({ k: 't', o: t });
+  for (const p of people) if (p.age >= 3) tryIt(p, 'h', 14, 5); for (const a of animals) tryIt(a, 'a', a.k === 's' ? 10 : 15, 0);
+  let b = null; for (const t of towns) for (const h of [...t.houses, ...t.extra.map(e => e.i)]) { const [a, c] = toScreen(h % W + .5, (h / W | 0) + .9); if (Math.abs(a - sx) < Math.max(13 * z, 16) && sy > c - Math.max(20 * z, 26) && sy < c + Math.max(3 * z, 8) && (!b || h > b.h)) b = { t, h }; }
+  if (b && (!o || best > 9)) return select(b.h === b.t.houses[0] ? { k: 't', o: b.t } : { k: 'b', o: b });
+  if (!o) { const t = towns.find(t => Math.hypot(t.x - x, t.y - y) < 1.6) || ruins.find(t => Math.hypot(t.x - x, t.y - y) < 1.8); if (t) { o = t; k = 't'; } }
+  select(o ? { k, o } : null);
 }
 let follow = false, cardHold = false;
 function select(s) { sel = s; follow = false; $('card').hidden = !s; $('card').dataset.h = ''; $('card').scrollTop = 0; logF = ''; if (s) { card(); layout(); } }
 const cardShift = () => vw < 700 ? (vh / 2 - ($('top').getBoundingClientRect().bottom + $('card').getBoundingClientRect().top) / 2) / cam.z : 0;   // утсан дээр карт хүнийг халхлахгүй
-function openPerson(id) { const p = who(id); if (!p) return; select({ k: p.grave ? 'g' : 'h', o: p }); if (!p.grave) { cam.x = p.x * TS; cam.y = p.y * TS + cardShift(); limit(); } }
+function openPerson(id) { const p = who(id); if (!p) return; select({ k: p.grave ? 'g' : 'h', o: p }); if (!p.grave) { camTo = { x: p.x * TS, y: p.y * TS + cardShift(), z: Math.max(cam.z, 2.6) }; } }
 const link = id => { const p = who(id); return p ? `<button data-p="${p.id}">${esc(p.n)}${p.grave ? ' (өнгөрсөн)' : ''}</button>` : ''; };
 const TAGS = { w: 'Ажил', t: 'Худалдаа', m: 'Нүүдэл', f: 'Гэр бүл' }; let logF = '';
 const kindOf = e => e[2] || (/нүүв|ирэв|Нүүж|Охин суурин|Эх суурин/.test(e[1]) ? 'm' : /Гэрлэв|төрүүлэв|төрөв|Ханиа|Хүүхдээ|Аав |Ээж |асра/.test(e[1]) ? 'f' : /барив|Ажил/.test(e[1]) ? 'w' : '');
-const item = e => { const k = kindOf(e); return `<li><b>${yearOf(e[0])}-р он</b>${k ? `<s class="k${k}">${TAGS[k]}</s>` : ''} ${esc(e[1])}</li>`; };
+const item = (e, n) => { const go = typeof e[3] === 'number'; const k = kindOf(e); const h = `<b>${yearOf(e[0])}-р он</b>${k ? `<s class="k${k}">${TAGS[k]}</s>` : ''} ${esc(e[1])}`; return go ? `<li><button class="ev${e[5] ? ' imp' : ''}" data-x="${e[3]}" data-y="${e[4]}">${h}</button></li>` : `<li>${h}</li>`; };
 const events = l => `<ol>${l.slice().reverse().map(item).join('')}</ol>`;
 /* Үйл явдлыг төрлөөр нь шүүх товчтой жагсаалт */
 const history = l => { const ks = Object.keys(TAGS).filter(k => l.some(e => kindOf(e) === k)), f = ks.includes(logF) ? logF : ''; return (ks.length > 1 ? `<p class="links tabs">${['', ...ks].map(k => `<button data-l="${k}" aria-pressed="${k === f}">${TAGS[k] || 'Бүгд'}</button>`).join('')}</p>` : '') + events(f ? l.filter(e => kindOf(e) === f) : l); };
 const townLink = id => { const t = townById(id) || ruins.find(t => t.id === id); return t ? `<button data-t="${id}">${esc(t.name)}</button>` : ''; };
-const madeText = p => { const m = p.made || {}, a = [['food', 'хүнс'], ['water', 'ус'], ['wood', 'мод'], ['stone', 'чулуу'], ['house', 'барьсан гэр'], ['field', 'хагалсан талбай'], ['tamed', 'гаршуулсан мал'], ['trade', 'солилцоо']].filter(x => m[x[0]]).map(x => `${x[1]} ${Math.round(m[x[0]])}`); return a.join(', '); };
+const madeText = p => { const m = p.made || {}, a = [['food', 'хүнс'], ['water', 'ус'], ['wood', 'мод'], ['stone', 'чулуу'], ['house', 'барьсан гэр'], ['raised', 'бусад барилга'], ['field', 'хагалсан талбай'], ['tamed', 'гаршуулсан мал'], ['trade', 'солилцоо']].filter(x => m[x[0]]).map(x => `${x[1]} ${Math.round(m[x[0]])}`); return a.join(', '); };
 function townEco(o) {
   const c = {}; let idle = 0; for (const p of people) if (p.t === o.id && p.age >= 16 && p.age < 72) p.job ? c[p.job] = (c[p.job] || 0) + 1 : idle++; const n = o.near, y = o.prev || o.cur, T = [['Хүнс', 'food'], ['Ус', 'water'], ['Мод', 'wood'], ['Чулуу', 'stone']];
   const none = [!n.wood && 'ой', !n.stone && 'уул', !n.arable && !o.fields.length && 'тариалах газар', !n.herd && 'мал'].filter(Boolean), away = people.filter(p => p.t === o.id && p.mis);
@@ -1074,14 +1200,17 @@ function townEco(o) {
     + (away.length ? `<h3>Аянд яваа хүмүүс</h3><p class="links">${away.map(p => link(p.id)).join('')}</p>` : '')
     + (() => { const L = links.filter(l => l.a === o.id || l.b === o.id); return L.length ? `<h3>Холбоотой суурингууд</h3>${L.map(l => { const q = townById(l.a === o.id ? l.b : l.a); return q ? `<div class="fam town"><p class="links">${townLink(q.id)}</p><p>${[q.parent === o.id && 'Охин суурин', o.parent === q.id && 'Эх суурин', l.trail ? `зам ${days(l.time)} хоног` : 'зам хаагдсан', l.trades && `солилцоо ${l.trades}`, l.moves && `нүүсэн хүн ${l.moves}`, l.visits && `айлчлал ${l.visits}`].filter(Boolean).join(', ')}</p></div>` : ''; }).join('')}` : ''; })();
 }
-const bar = (n, v, bad) => `<div class="bar"><span>${n}</span><i><u style="width:${v | 0}%;background:${(bad ? v > 70 : v < 35) ? '#cf3b2a' : '#2f8f83'}"></u></i><b>${v | 0}</b></div>`;
+const bar = (n, v, bad) => `<div class="bar"><span>${n}</span><i><u style="width:${v | 0}%;background:${(bad ? v > 70 : v < 35) ? '#cf3b2a' : '#5f9a4a'}"></u></i><b>${v | 0}</b></div>`;
 function card() {
   if (cardHold) return; const o = sel.o; let h;
+  if (sel.k === 'b') { const t = o.t, e = t.extra.find(e => e.i === o.h), b = t.bld[o.h] || {}; if (!towns.includes(t) || !e && !t.houses.includes(o.h)) return select(null); const live = people.filter(p => p.t === t.id && p.home === o.h), inn = live.filter(p => at(p.x, p.y) === o.h).length, q = e || b;
+    h = `<h2>${e ? RAISE[e.k][0] : b.k === 'house' ? 'Модон байшин' : 'Гэр'}</h2><p>${q.by ? `${yearOf(q.born)}-р онд ${esc(q.by)} барьсан` : 'Өмнө нь баригдсан'}</p><div class="fam"><span>Суурин</span><p class="links">${townLink(t.id)}</p></div>` + (e ? `<p class="now">${e.k === 'store' ? `Хүнс ${t.food | 0}. Хүнс муудах нь удааширна.` : `Суурингийн сүрэг: ${t.near.own} мал`}</p>` : `<p class="now">${live.length ? `${live.length} хүн амьдардаг, одоо гэртээ ${inn}` : 'Одоогоор хүнгүй'}</p><p>Гэр бүлийн хүнс: ${r1(t.larder[o.h] || 0)}</p><p class="links">${live.map(p => link(p.id)).join('')}</p>`); }
+  else
   if (sel.k === 't') {
-    const L = LEVELS[o.level + 1], why = o.ruin ? `Эзгүйрсэн: ${yearOf(o.ruin)}-р он` : o.dry ? 'Ус алга. Ойролцоо нь гол татах эсвэл бороо оруул.' : o.hungry > o.pop * .25 ? 'Олон хүн өлсөж, цангаж байна.' : o.wd > 8 ? 'Ус хол байна.' : o.food < o.pop ? 'Хүнс дутмаг байна.' : o.homeless ? `Гэргүй хүн: ${o.homeless}${o.near.wood || o.wood >= 5 ? '' : '. Ойролцоо ой алга, мод бэлтгэх боломжгүй'}` : 'Тайван амьдарч байна.';
+    const L = LEVELS[o.level + 1], why = o.ruin ? `Эзгүйрсэн: ${yearOf(o.ruin)}-р он` : o.dry ? 'Ус алга. Ойролцоо нь гол татах эсвэл бороо оруул.' : o.hungry > o.pop * .25 ? 'Олон хүн өлсөж, цангаж байна.' : o.wd > 8 ? 'Ус хол байна.' : o.food < o.pop ? 'Хүнс дутмаг байна.' : o.homeless ? `Гэргүй хүн: ${o.homeless} (майханд)${o.near.wood || o.wood >= 5 ? '' : '. Ойролцоо ой алга, мод бэлтгэх боломжгүй'}` : 'Тайван амьдарч байна.';
     const mx = Math.max(4, ...o.hist), H2 = o.hist.length > 1 ? `<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-label="Хүн амын өөрчлөлт"><polyline points="${o.hist.map((v, i) => `${(i / (o.hist.length - 1) * 100).toFixed(1)},${(25 - v / mx * 23).toFixed(1)}`).join(' ')}"/></svg><p>Хүн амын өөрчлөлт, сүүлийн ${o.hist.length - 1} жил</p>` : '';
     h = `<h2>${esc(o.name)}</h2><p>${o.ruin ? 'Эзгүй буйр' : LEVELS[o.level].name}, ${((o.ruin || tick) - o.born) / YEAR | 0} жил амьдарсан</p><p class="now">${why}</p>`
-      + (o.ruin ? '' : `<dl>${[['Хүн', o.pop], ['Ус', o.water | 0], ['Хүнс', o.food | 0], ['Гэр', o.houses.length], ['Мод', o.wood | 0], ['Чулуу', o.stone | 0], ['Төрсөн', o.born2], ['Алдсан', o.lost]].map(a => `<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('')}</dl>${L ? `<p>${L.name} болоход: хүн ${o.pop}/${L.pop}${L.stone ? `, чулуу ${Math.min(L.stone, o.stone | 0)}/${L.stone}` : ''}</p>` : ''}`)
+      + (o.ruin ? '' : `<dl>${[['Хүн', o.pop], ['Ус', o.water | 0], ['Хүнс', o.food | 0], ['Барилга', o.houses.length + o.extra.length], ['Мод', o.wood | 0], ['Чулуу', o.stone | 0], ['Төрсөн', o.born2], ['Алдсан', o.lost]].map(a => `<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('')}</dl>${L ? `<p>${L.name} болоход: хүн ${o.pop}/${L.pop}${L.stone ? `, чулуу ${Math.min(L.stone, o.stone | 0)}/${L.stone}` : ''}</p>` : ''}`)
       + (o.ruin ? '' : townEco(o)) + H2 + `<h3>Хөгжлийн түүх</h3>${history(o.log)}`
       + (o.ruin ? '' : `<h3>Оршин суугчид</h3><p class="links">${people.filter(p => p.t === o.id).sort((a, b) => b.age - a.age).slice(0, 40).map(p => link(p.id)).join('')}</p>`);
   } else if (sel.k === 'h' || sel.k === 'g') {
@@ -1097,7 +1226,7 @@ function card() {
   if ($('card').dataset.h === h) return; $('card').dataset.h = h; const s = $('card').scrollTop; $('card').innerHTML = `<button class="x" aria-label="Хаах">×</button>` + h; $('card').scrollTop = s;
 }
 $('card').addEventListener('pointerdown', () => cardHold = true); for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => setTimeout(() => cardHold = false, 60));
-$('card').onclick = e => { const b = e.target.closest('button'); cardHold = false; if (!b) return; if (b.className === 'x') select(null); else if (b.dataset.p) openPerson(+b.dataset.p); else if (b.dataset.t) { const t = townById(+b.dataset.t) || ruins.find(t => t.id === +b.dataset.t); if (t) { select({ k: 't', o: t }); cam.x = t.x * TS; cam.y = t.y * TS + cardShift(); limit(); } }
+$('card').onclick = e => { const b = e.target.closest('button'); cardHold = false; if (!b) return; if (b.className === 'x') select(null); else if (b.dataset.p) openPerson(+b.dataset.p); else if (b.dataset.t) { const t = townById(+b.dataset.t) || ruins.find(t => t.id === +b.dataset.t); if (t) { select({ k: 't', o: t }); camTo = { x: t.x * TS, y: t.y * TS + cardShift(), z: cam.z }; } }
   else if ('l' in b.dataset) { logF = b.dataset.l; card(); } else if (b.dataset.f) { const f = !follow; follow = f; card(); } };
 
 /* Туршилтын ертөнц: зөвхөн газар, анхны хүмүүсийг бэлдэнэ. Үлдсэнийг нь симуляц өөрөө гаргана. */
@@ -1113,30 +1242,40 @@ function scenario(n) {
   if (n === 0) { river(44); herd('s', 52, 34, 14); folk(50, 34, 12); }
   if (n === 1) { river(30); put(47, 0, 49, H - 1, MOUNT); put(47, 37, 49, 40, STEPPE); put(50, 0, W - 1, H - 1, DESERT); put(58, 33, 62, 36, WATER); put(55, 24, 70, 31, FOREST, .75); put(57, 37, 64, 40, STEPPE, .85); put(53, 32, 56, 41, FOREST, .9); put(64, 31, 67, 38, FOREST, .9); put(68, 33, 73, 42, MOUNT); herd('s', 37, 34, 18); folk(35, 33, 12); folk(60, 38, 12); }
   if (n === 2) { river(26); river(72); put(34, 18, 44, 28, FOREST, .7); put(80, 18, 90, 30, FOREST, .7); put(60, 40, 66, 48, MOUNT); herd('s', 33, 36, 14); herd('d', 80, 34, 10); folk(32, 34, 20); }
-  for (let i = 0; i < N; i++) if (type[i] === FOREST) wood[i] = .6 + hash(i) * .4; updateWater(); paintAll(); focusLand(); if (n === 1) { cam.x = 47 * TS; cam.y = 37 * TS; cam.z = Math.max(minZ(), Math.min(2.4, vw / 560)); limit(); } pick(TOOLS[0]); play(); sheet('test' + n);
+  for (let i = 0; i < N; i++) if (type[i] === FOREST) wood[i] = .6 + hash(i) * .4; updateWater(); paintAll(); focusLand(); if (n === 1) { cam.x = 47 * TS; cam.y = 37 * TS; cam.z = clamp(vw / 560, .95, 2.4); limit(); } pick(TOOLS[0]); play(); sheet('test' + n);
 }
 /* Түүх ба дэлхийн дүрмийн цонх */
 function sheet(kind) {
   const o = $('sheet'); if (!kind) { o.hidden = true; return; } o.hidden = false; o.dataset.k = kind; let h;
   if (kind === 'book') { const by = Object.entries(tally.by).sort((a, b) => b[1] - a[1]);
-    h = `<h2>Ертөнцийн түүх</h2><dl>${[['Төрсөн', tally.born], ['Нас барсан', tally.died], ['Гэрлэсэн', tally.wed], ['Нүүсэн', tally.moved], ['Гэр', towns.reduce((a, t) => a + t.houses.length, 0)], ['Суурин', towns.length], ['Холбоо', links.length], ['Солилцоо', tally.trade || 0]].map(a => `<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('')}</dl>${by.length ? `<p>Нас баралтын шалтгаан: ${by.map(a => `${a[0]} ${a[1]}`).join(', ')}</p>` : ''}${chron.length ? events(chron) : '<p>Одоогоор үйл явдал алга.</p>'}`; }
+    h = `<h2>Ертөнцийн түүх</h2><dl>${[['Төрсөн', tally.born], ['Нас барсан', tally.died], ['Гэрлэсэн', tally.wed], ['Нүүсэн', tally.moved], ['Барилга', towns.reduce((a, t) => a + t.houses.length + t.extra.length, 0)], ['Суурин', towns.length], ['Холбоо', links.length], ['Солилцоо', tally.trade || 0]].map(a => `<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('')}</dl>${by.length ? `<p>Нас баралтын шалтгаан: ${by.map(a => `${a[0]} ${a[1]}`).join(', ')}</p>` : ''}${chron.length ? events(chron) : '<p>Одоогоор үйл явдал алга.</p>'}`; }
   else if (kind.startsWith('test')) { const t = TESTS[kind[4]]; h = `<h2>${t.name}</h2><p>${t.goal}</p><h3>Юу шалгах вэ</h3><ul>${t.see.map(a => `<li>${a}</li>`).join('')}</ul><button class="act" data-go="1">Эхлүүлэх</button>`; }
   else h = `<h2>Дэлхийн дүрэм</h2><p>Өөрчлөлт бүх ертөнцөд шууд үйлчилнэ.</p>` + RULES.map(r => `<h3>${r.name}</h3><p>${r.hint}</p><div class="seg">${r.opts.map(a => `<button data-r="${r.id}" data-v="${a[1]}" aria-pressed="${rules[r.id] === a[1]}">${a[0]}</button>`).join('')}</div>`).join('');
   o.firstElementChild.innerHTML = `<button class="x" aria-label="Хаах">×</button>` + h;
 }
 const RULES = [{ id: 'fert', name: 'Газрын үржил шим', hint: 'Өвс, мод, загас хэр хурдан сэргэх', opts: [['Ядуу', .5], ['Ердийн', 1], ['Баян', 1.6]] }, { id: 'heat', name: 'Дулаан', hint: 'Хүмүүс хэр хурдан цангах, газар хэр чийгтэй байх', opts: [['Сэрүүн', .75], ['Ердийн', 1], ['Халуун', 1.5]] }, { id: 'winter', name: 'Өвлийн хатуу', hint: 'Гэргүй хүмүүс өвөл хэр их даарах', opts: [['Зөөлөн', .5], ['Ердийн', 1], ['Ширүүн', 2]] }];
-$('sheet').onclick = e => { const b = e.target.closest('button'); if (e.target === $('sheet') || b && (b.className === 'x' || b.dataset.go)) return sheet(); if (b && b.dataset.r) { rules[b.dataset.r] = +b.dataset.v; const r = RULES.find(r => r.id === b.dataset.r); news(`Дэлхийн дүрэм: ${r.name.toLowerCase()}, ${b.textContent.toLowerCase()}`); sheet('rules'); } };
-function say(s) { if (!started) return; const d = document.createElement('div'); d.textContent = s; const L = $('log'); if ([...L.children].some(c => c.textContent === s)) return; while (L.children.length > 2) L.firstChild.remove(); L.append(d); setTimeout(() => d.remove(), 4200); }
+/* Үйл явдлын самбар: нэг мөр + дэлгэдэг жагсаалт. Дарахад камер тухайн газар очно */
+let sys = null, feedOpen = false;
+function feed() {
+  const now = performance.now(); if (sys && now > sys.t) { sys = null; feedNew = true; } if (!feedNew) return; feedNew = false; const e = chron.slice().reverse().find(e => e[5]) || chron.at(-1), recent = e && tick - e[0] < YEAR;
+  $('feedT').textContent = sys ? sys.s : recent ? e[1] : 'Тайван байна'; $('feed').classList.toggle('sys', !!sys); $('feedT').dataset.x = !sys && recent && e[3] != null ? e[3] : ''; $('feedT').dataset.y = recent ? e[4] : '';
+  $('feedL').hidden = !feedOpen; $('feedB').setAttribute('aria-expanded', feedOpen); if (feedOpen) $('feedL').innerHTML = (chron.length ? events(chron.slice(-25)) : '<p>Одоогоор үйл явдал алга.</p>') + '<button class="act" data-all="1">Бүх түүх, тоо баримт</button>';
+}
+const jump = b => { if (b && b.dataset.x) { flyTo(+b.dataset.x, +b.dataset.y); if (vw < 700) feedOpen = false; feedNew = true; feed(); return true; } };
+$('feedT').onclick = () => { if (!jump($('feedT'))) { feedOpen = !feedOpen; feedNew = true; feed(); } }; $('feedB').onclick = () => { feedOpen = !feedOpen; feedNew = true; feed(); };
+$('feedL').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.all) { feedOpen = false; feedNew = true; feed(); sheet('book'); } else jump(b); };
+$('sheet').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.x) { sheet(); jump(b); return; } if (e.target === $('sheet') || b && (b.className === 'x' || b.dataset.go)) return sheet(); if (b && b.dataset.r) { rules[b.dataset.r] = +b.dataset.v; const r = RULES.find(r => r.id === b.dataset.r); news(`Дэлхийн дүрэм: ${r.name.toLowerCase()}, ${b.textContent.toLowerCase()}`); sheet('rules'); } };
+function say(s) { sys = { s, t: performance.now() + 3800 }; feedNew = true; }
 
 /* ============================================================
    12. ХАДГАЛАХ, ҮРГЭЛЖЛҮҮЛЭХ
    ============================================================ */
-const KEY = 'minii-ertunts-v1', AUTO = KEY + '-auto', chars = (a, m) => Array.from(a, v => String.fromCharCode(48 + Math.round(clamp(v, 0, 1) * m))).join(''), r2 = v => Math.round(v * 100) / 100;
-function pack() { return JSON.stringify({ v: 3, when: Date.now(), tick, nextId, type: type.join(''), grass: chars(grass, 60), wood: chars(wood, 60), moist: chars(moist, 60), worn: chars(worn, 60),
+const KEY = 'minii-ertunts-v1', AUTO = KEY + '-auto', chars = (a, m) => Array.from(a, v => String.fromCharCode(48 + Math.round(clamp(v, 0, 1) * m))).join('');
+function pack() { return JSON.stringify({ v: 4, when: Date.now(), tick, nextId, type: type.join(''), grass: chars(grass, 60), wood: chars(wood, 60), moist: chars(moist, 60), worn: chars(worn, 60),
   people, animals: animals.map(a => [a.k, r2(a.x), r2(a.y), r2(a.e), r2(a.age), a.c, a.own || 0, a.m || 0]), towns, ruins, links, sky, graves: [...graves.values()], chron, tally, rules, warp },
   (k, v) => k === 'ta' || k === 'trail' || k === 'prey' || k === 'px' || k === 'py' ? undefined : typeof v === 'number' && !Number.isInteger(v) ? Math.round(v * 1000) / 1000 : v); }
 function save(key) { try { localStorage.setItem(key, pack()); return true; } catch (_) { return false; } }
-function peek(key) { try { const d = JSON.parse(localStorage.getItem(key)); return d && [1, 2, 3].includes(d.v) && d.type.length === N ? d : null; } catch (_) { return null; } }
+function peek(key) { try { const d = JSON.parse(localStorage.getItem(key)); return d && [1, 2, 3, 4].includes(d.v) && d.type.length === N ? d : null; } catch (_) { return null; } }
 const newest = () => started && peek(KEY) || [peek(KEY), peek(AUTO)].filter(Boolean).sort((a, b) => b.when - a.when)[0];
 function load(d) {
   select(null); const old = d.v === 1, k2 = old ? 2 : 1; sky = d.sky || []; warp = d.warp || 0; tick = d.tick * k2; ruins = d.ruins || []; chron = d.chron || []; tally = d.tally || newTally(); rules = d.rules || { fert: 1, heat: 1, winter: 1 }; nextId = d.nextId; const un = (s, a) => { for (let i = 0; i < N; i++) a[i] = (s.charCodeAt(i) - 48) / 60; };
@@ -1146,7 +1285,7 @@ function load(d) {
   if (old) for (let i = 0; i < N; i++) if (type[i] === WATER) grass[i] = .8;
   for (const p of d.people) { if (!old) { p.px = p.x; p.py = p.y; upPerson(p); people.push(p); living.set(p.id, p); } else { const q = addPerson(p[0], p[1], { t: p[2], age: p[3], life: p[4], c: p[5] }); if (q) note(q, 'Өмнөх хувилбарын ертөнцөөс шилжив'); } }
   animals = d.animals.map(([k, x, y, e, age, c, own, m]) => ({ own: own || 0, m: m || undefined, k, x, y, px: x, py: y, tx: x, ty: y, e, age, c, wait: ri(30), f: 1 }));
-  towns.forEach(upTown); ruins.forEach(upTown); plow.fill(0); for (const t of towns) for (const f of t.fields) plow[f.i] = 1;
+  towns.forEach(upTown); ruins.forEach(upTown); if (d.v < 4) for (const t of towns) t.houses.forEach((h, n) => t.bld[h] = { k: t.level >= 3 && n % 3 ? 'house' : 'ger', by: '', born: t.born }); plow.fill(0); for (const t of towns) for (const f of t.fields) plow[f.i] = 1;
   links = d.links || []; updateWater(); for (const t of towns) scanTown(t); links.forEach(trail);
   paintAll(); $('warp').hidden = !warp;
 }
@@ -1157,17 +1296,21 @@ function load(d) {
 function startWarp() { if (warp > 0) return; if (!people.length && !animals.length) { say('Эхлээд хүн эсвэл амьтан байрлуул'); return; } warp = WARP_YEARS * YEAR; $('warp').hidden = false; }
 function play() { $('menu').hidden = true; started = true; paused = false; sync(); }
 function openMenu() { const d = newest(); $('mCont').firstChild.data = started ? 'Сүүлийн хадгалалт руу буцах' : 'Хадгалснаа үргэлжлүүлэх'; $('mBack').hidden = !started; $('mCont').hidden = !d; if (d) $('mCont').lastElementChild.textContent = `Он ${(d.tick / YEAR | 0) + 1}, хүн ${d.people.length}, суурин ${d.towns.length}`; $('mCont').className = d && !started ? 'main' : ''; $('mNew').className = d || started ? '' : 'main'; $('mBack').className = 'main'; $('menu').hidden = false; }
-function focusLand() { cam.z = Math.max(minZ(), vw < 700 ? 2.1 : 2.4); cam.x = PW / 2; cam.y = PH / 2; const t = towns.slice().sort((a, b) => b.pop - a.pop)[0]; const c = t || people[0]; if (c) { cam.x = c.x * TS; cam.y = c.y * TS + (vw < 700 ? 20 : 0); }
-  else { let b = -99; for (let n = 0; n < 250; n++) { const i = ri(N), x = i % W, y = i / W | 0; if (type[i] === STEPPE && x > 14 && y > 14 && x < W - 14 && y < H - 14) { const s = siteScore(i); if (s > b) { b = s; cam.x = x * TS; cam.y = y * TS; } } } } limit(); }
+/* Эхний харагдац: хүн ба суурин төвд, хүмүүс ~40 px өндөр харагдах томруулалт, том усыг аль болох хажууд үлдээнэ */
+function focusLand() {
+  camTo = null; cam.z = vw < 700 ? 2.9 : 3.3; let x = W / 2, y = H / 2; const t = towns.slice().sort((a, b) => b.pop - a.pop)[0];
+  if (t) { x = t.x; y = t.y; } else if (people.length) { const s = people.slice(0, 12); x = s.reduce((a, p) => a + p.x, 0) / s.length; y = s.reduce((a, p) => a + p.y, 0) / s.length; } else { let b = -99; for (let n = 0; n < 250; n++) { const i = ri(N), X = i % W, Y = i / W | 0; if (type[i] === STEPPE && X > 14 && Y > 14 && X < W - 14 && Y < H - 14) { const s = siteScore(i); if (s > b) { b = s; x = X; y = Y; } } } }
+  const hw = vw / cam.z / TS / 2, hh = vh / cam.z / TS / 2; let best = 1e9, bx = x, by = y; const oa = t ? .2 : .3, ob = t ? .1 : .25; for (const a of [0, -oa, oa]) for (const b of [0, -ob, ob]) { let c = 0, n = 0; const X = x + a * hw, Y = y + b * hh; for (let v = Y - hh; v < Y + hh; v++) for (let u = X - hw; u < X + hw; u++) { n++; if (!inside(u, v) || type[at(u, v)] === WATER) c++; else if (type[at(u, v)] === FOREST) c += .3; } const s = c / n + (Math.abs(a) + Math.abs(b)) * .22; if (s < best) { best = s; bx = X; by = Y; } }
+  cam.x = bx * TS; cam.y = by * TS; limit();
+}
 $('pause').onclick = () => { paused = !paused; sync(); };
-for (const b of $('speed').children) b.onclick = () => { speed = +b.dataset.v; paused = false; sync(); };
+for (const b of $('speed').children) b.onclick = () => { speed = vw < 700 && +b.dataset.v === speed && !paused ? { 1: 2, 2: 4, 4: 1 }[speed] : +b.dataset.v; paused = false; sync(); };
 $('save').onclick = () => say(save(KEY) ? 'Ертөнцийг хадгаллаа' : 'Хадгалж чадсангүй: хөтчийн санах ой хаалттай байна');
 $('open').onclick = () => { paused = true; sync(); openMenu(); };
 $('mBack').onclick = play; $('mCont').onclick = () => { const d = newest(); if (!d) return; try { load(d); } catch (e) { console.error(e); reset(false); focusLand(); play(); say('Хадгалсан ертөнц гэмтсэн байсан тул шинээр эхлэв'); return; } focusLand(); play(); };
 $('mNew').onclick = () => { if (started || tick) reset(false); focusLand(); pick(TOOLS[0]); play(); say('12 хүн ус, нутаг хайж эхэллээ'); };
 for (const b of document.querySelectorAll('[data-s]')) b.onclick = () => scenario(+b.dataset.s);
 $('mBlank').onclick = () => { reset(true); focusLand(); pick(TOOLS.find(t => t.id === 'water')); play(); };
-$('book').onclick = () => sheet('book');
 $('zin').onclick = () => zoomAt(1.4); $('zout').onclick = () => zoomAt(1 / 1.4);
 addEventListener('keydown', e => { if (!$('menu').hidden) return; if (!$('sheet').hidden) { if (e.key === 'Escape') sheet(); return; } if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) { paused = !paused; sync(); } } else if ('124'.includes(e.key)) { speed = +e.key; paused = false; sync(); } else if (e.key === '+' || e.key === '=') zoomAt(1.2); else if (e.key === '-') zoomAt(1 / 1.2); else if (e.key === 'Escape') { select(null); pick(TOOLS[0]); }
   else if (e.key.startsWith('Arrow')) { const d = 50 / cam.z; cam.x += e.key === 'ArrowLeft' ? -d : e.key === 'ArrowRight' ? d : 0; cam.y += e.key === 'ArrowUp' ? -d : e.key === 'ArrowDown' ? d : 0; limit(); } });
@@ -1181,13 +1324,14 @@ function frame(now) {
   else if (!paused) { acc += dt * TPS * speed; let n = 0; while (acc >= 1 && n++ < 8) { step(); acc--; } if (acc > 2) acc = 0; alpha = Math.min(1, acc); }
   if (terrainChanged && paused && mode !== 'draw') updateWater();
   if (follow && sel && sel.k === 'h' && mode !== 'pan' && mode !== 'pinch') { const o = sel.o; cam.x += (o.x * TS - cam.x) * .08; cam.y += (o.y * TS + cardShift() - cam.y) * .08; limit(); }
-  flush(mode === 'draw' ? 2000 : 260); draw(now);
+  if (camTo) { const k = 1 - Math.pow(.002, dt); cam.x += (camTo.x - cam.x) * k; cam.y += (camTo.y - cam.y) * k; cam.z += (camTo.z - cam.z) * k; if (Math.hypot(camTo.x - cam.x, camTo.y - cam.y) < .6) camTo = null; limit(); }
+  flush(mode === 'draw' ? 900 : 120); draw(now); feed();
   if (now - ui > 200) { ui = now; hud(); } if (started && !paused && now - autoT > 30000) { autoT = now; save(AUTO); }
   requestAnimationFrame(frame);
 }
 reset(false); resize(); focusLand(); sync(); openMenu(); requestAnimationFrame(frame);
 document.fonts && document.fonts.ready.then(layout);
-window.__game = { get s() { return { tick, people, animals, towns, ruins, links, plow, type, graves, tally, chron, sky, rules, wdist }; }, step, addPerson, siteScore, focusLand, at, setTile, cast, waterNews, econ, wayTo, scenario, upTown, select, openPerson, pack, load };  // туршилт, хөгжүүлэлтэд
+window.__game = { get s() { return { tick, people, animals, towns, ruins, links, plow, type, graves, tally, chron, sky, rules, wdist }; }, step, addPerson, siteScore, focusLand, at, setTile, cast, waterNews, econ, wayTo, scenario, upTown, flyTo, cam, inspect, toScreen, project, yard, queue, select, openPerson, pack, load };  // туршилт, хөгжүүлэлтэд
 }
 </script>
 </body>
